@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ooutro Agente: seu primeiro agente de IA em cerca de 30 minutos</title>
+<meta name="description" content="Uma inteligência artificial que entende o que você faz, conhece sua rotina e te ajuda a executar tarefas do seu dia a dia. Grátis nesta fase de teste.">
+<link rel="canonical" href="https://ooutro-pedro.vercel.app/agente/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://ooutro-pedro.vercel.app/agente/">
+<meta property="og:title" content="Ooutro Agente: seu primeiro agente de IA">
+<meta property="og:description" content="Um arquivo que ensina a IA a trabalhar com você, numa pasta do seu computador. Grátis nesta fase de teste.">
+<meta property="og:image" content="https://ooutro-pedro.vercel.app/agente/assets/capa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/webp" href="/agente/assets/mesa/robo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f172a;
+    --ink-soft: #475569;
+    --ink-muted: #64748b;
+    --bg: #f4f8ff;
+    --bg-alt: #eaf2ff;
+    --white: #ffffff;
+    --blue: #2563eb;
+    --blue-deep: #1d4ed8;
+    --blue-soft: #dbeafe;
+    --sky: #bae6fd;
+    --cyan: #38bdf8;
+    --indigo-soft: #e0e7ff;
+    --navy: #0b192c;
+    --border-soft: rgba(15, 23, 42, 0.12);
+    --border-strong: 2.5px solid #0f172a;
+    --shadow-soft: 0 18px 44px rgba(15, 23, 42, 0.08);
+    --shadow-pop: 6px 6px 0 #0f172a;
+    --radius: 24px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; max-width: 100%; overflow-x: clip; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    max-width: 100%;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hero-grid > *, .benefits-grid > *, .steps-grid > *, .tools-grid > *, .buy-card > * {
+    min-width: 0;
+  }
+  .display {
+    font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
+    letter-spacing: -0.02em;
+  }
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 22px;
+  }
+
+  /* =========================================================
+   * 1. HERO (MOBILE-FIRST, LIMPO, PROPOSTA + PREÇO + BOTÃO NA 1ª DOBRA)
+   * ========================================================= */
+  .hero {
+    position: relative;
+    padding: 52px 0 76px;
+    overflow: hidden;
+    border-bottom: 1.5px solid var(--border-soft);
+    background: var(--bg);
+  }
+  .mesh-bg {
+    position: absolute;
+    inset: -20%;
+    z-index: 0;
+    background:
+      radial-gradient(circle at 14% 20%, rgba(125, 211, 252, 0.55), transparent 45%),
+      radial-gradient(circle at 86% 18%, rgba(37, 99, 235, 0.28), transparent 46%),
+      radial-gradient(circle at 80% 85%, rgba(99, 102, 241, 0.24), transparent 45%),
+      radial-gradient(circle at 18% 82%, rgba(191, 219, 254, 0.65), transparent 45%);
+    filter: blur(48px);
+    animation: meshMove 16s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  @keyframes meshMove {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-2.5%, 2%) scale(1.05); }
+  }
+
+  .hero-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.18fr 0.82fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: var(--white);
+    border: 1.5px solid var(--border-soft);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    border-radius: 999px;
+    padding: 7px 16px;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+  .brand-pill .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--blue);
+  }
+
+  h1 {
+    font-size: clamp(34px, 5.2vw, 58px);
+    line-height: 1.06;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+  h1 .hl-time {
+    color: var(--blue);
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .hero-sub {
+    font-size: clamp(18px, 2.1vw, 21px);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.45;
+    max-width: 560px;
+    margin-bottom: 14px;
+  }
+  .hero-comp {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    max-width: 540px;
+    margin-bottom: 28px;
+  }
+
+  /* Bloco de preço + CTA na primeira dobra */
+  .hero-buy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .price-inline {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 12px;
+    background: var(--white);
+    border: 1.5px solid rgba(37, 99, 235, 0.22);
+    border-radius: 16px;
+    padding: 10px 18px;
+    box-shadow: 0 8px 22px rgba(37, 99, 235, 0.08);
+  }
+  .price-inline .val {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .price-inline .sub {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--blue);
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--blue);
+    color: var(--white);
+    text-decoration: none;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    padding: 18px 32px;
+    border-radius: 16px;
+    border: var(--border-strong);
+    box-shadow: 0 6px 0 var(--ink);
+    transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.15s ease;
+    cursor: pointer;
+  }
+  .cta-btn:hover {
+    background: var(--blue-deep);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 0 var(--ink);
+  }
+  .cta-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 var(--ink);
+  }
+
+  .hero-note {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink-muted);
+    max-width: 470px;
+  }
+
+  /* Mascote Protagonista (limpo, sem poluição de stickers) */
+  .mascot-stage {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+  }
+  .mascot-card {
+    position: relative;
+    width: 100%;
+    max-width: 390px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(219, 234, 254, 0.72) 100%);
+    border: var(--border-strong);
+    border-radius: 32px;
+    box-shadow: var(--shadow-pop);
+    padding: 14px 14px 10px;
+    display: flex;
+    justify-content: center;
+  }
+  .mascot-img {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    display: block;
+    animation: floatSoft 4.5s ease-in-out infinite;
+  }
+  @keyframes floatSoft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+  }
+
+  /* =========================================================
+   * SEÇÕES PADRÃO COM RESPIRO GENEROSO
+   * ========================================================= */
+  section.pad {
+    padding: 96px 0;
+  }
+  .sec-head {
+    max-width: 680px;
+    margin: 0 auto 52px;
+    text-align: center;
+  }
+  .eyebrow {
+    display: inline-block;
+    background: var(--blue-soft);
+    color: var(--blue-deep);
+    border-radius: 999px;
+    padding: 6px 15px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  h2 {
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.1;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .sec-lead {
+    font-size: 17px;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  /* =========================================================
+   * 2. SEÇÃO DE BENEFÍCIOS (6 cards minimalistas com ícones SVG)
+   * ========================================================= */
+  .benefits-section {
+    background: var(--white);
+    border-bottom: 1.5px solid var(--border-soft);
+  }
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .benefit-card {
+    background: var(--bg);
+    border: 1.5px solid rgba(15, 23, 42, 0.10);
+    border-radius: 22px;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .benefit-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(37, 99, 235, 0.38);
+    box-shadow: var(--shadow-soft);
+  }
+  .b-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .benefit-card p {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  /* =========================================================
+   * 3. SEÇÃO DE FUNCIONAMENTO (01, 02, 03)
+   * ========================================================= */
+  .how-section {
+    background: var(--bg);
+    border-bottom: 1.5px solid var(--border-soft);
+  }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .step-card {
+    background: var(--white);
+    border: var(--border-strong);
+    border-radius: 24px;
+    padding: 32px 26px;
+    box-shadow: var(--shadow-pop);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: transform 0.2s ease;
+  }
+  .step-card:hover { transform: translateY(-4px); }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--blue);
+    color: var(--white);
+    font-family: "Fredoka", sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .step-card h3 {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .step-card p {
+    font-size: 15.5px;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  /* =========================================================
+   * 4. SCROLL STORY (Chat -> Pasta -> Propostas) PRESERVADA EM AZUL-MARINHO
+   * ========================================================= */
+  .mesa {
+    position: relative;
+    background: var(--navy);
+    color: var(--white);
+    padding: 72px 0;
+  }
+  .so-leitor {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .mesa-momentos { list-style: none; display: grid; gap: 56px; }
+  .mesa-momentos img { display: block; width: min(100%, 460px); height: auto; margin: 0 auto 18px; }
+  .mesa-momentos h3 {
+    font-size: clamp(26px, 4vw, 44px);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  .mesa-momentos p {
+    margin-top: 12px;
+    max-width: 38ch;
+    font-size: clamp(17px, 1.5vw, 19px);
+    line-height: 1.5;
+    color: #cfdcf2;
+    text-wrap: pretty;
+  }
+  .mesa-momentos mark {
+    background: none;
+    color: var(--peca);
+    font-weight: 700;
+  }
+  .mesa-cena, .mesa-nav, .mesa-sim { display: none; }
+
+  /* Com JavaScript: cena fixa, um momento por vez, rolagem normal. */
+  .mesa.viva { height: 520vh; height: 520svh; padding: 0; }
+  .viva .mesa-fixa {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+  }
+  .viva .mesa-grade {
+    height: 100%;
+    max-width: 1240px;
+    display: grid;
+    grid-template-columns: minmax(300px, 0.72fr) 1.28fr;
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: 32px;
+  }
+  .viva .mesa-momentos { grid-column: 1; grid-row: 2; gap: 0; min-height: 286px; }
+  .viva .mesa-momentos li {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s 0.2s;
+  }
+  .viva .mesa-momentos li.agora {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.4s ease 0.16s, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.16s, visibility 0s;
+  }
+  .viva .mesa-momentos img { display: none; }
+  .viva .mesa-cena {
+    display: block;
+    position: relative;
+    grid-column: 2;
+    grid-row: 1 / -1;
+    min-height: 0;
+  }
+  .mesa-cena canvas, .mesa-cena img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .mesa-cena img { object-fit: contain; }
+  .mesa-cena canvas {
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    /* a mesa se dissolve na borda em vez de ser cortada */
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 7%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 7%);
+    mask-composite: intersect;
+  }
+  .mesa.com-3d .mesa-cena canvas { opacity: 1; }
+  .mesa.com-3d .mesa-cena img { visibility: hidden; }
+  .viva .mesa-sim {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 20px;
+    min-height: 48px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 999px;
+    background: #12a150;
+    color: var(--white);
+    font: 700 17px/1 "Plus Jakarta Sans", sans-serif;
+    cursor: pointer;
+  }
+  .mesa-sim:hover { background: #0e8743; }
+  .viva .mesa-nav {
+    grid-column: 1;
+    grid-row: 3;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .mesa-nav button {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 2px solid rgba(255, 255, 255, 0.34);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--white);
+    cursor: pointer;
+  }
+  .mesa-nav button:hover:not(:disabled) { border-color: var(--white); }
+  .mesa-nav button:disabled { opacity: 0.35; cursor: default; }
+  .mesa-conta { min-width: 58px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .mesa-pular { margin-left: auto; padding: 12px 4px; color: #cfdcf2; font-size: 15px; font-weight: 600; text-underline-offset: 4px; }
+  .mesa :focus-visible { outline: 3px solid #ffc928; outline-offset: 3px; }
+
+  @media (max-width: 860px) {
+    .viva .mesa-grade {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      padding-top: 26px;
+      padding-bottom: 14px;
+    }
+    .viva .mesa-momentos { grid-row: 1; min-height: 208px; }
+    .viva .mesa-momentos p { margin-top: 8px; font-size: 16.5px; max-width: 44ch; }
+    .viva .mesa-sim { margin-top: 12px; }
+    .viva .mesa-cena { grid-column: 1; grid-row: 2; margin: 0 -22px; }
+    .viva .mesa-nav { grid-row: 3; margin-top: 0; }
+  }
+  @media (max-width: 860px) and (max-height: 640px) {
+    .viva .mesa-momentos { min-height: 176px; }
+    .viva .mesa-momentos h3 { font-size: 23px; }
+    .viva .mesa-momentos p { font-size: 15.5px; }
+  }
+
+  /* =========================================================
+   * 5. COMPATIBILIDADE (Claude Code, Codex, Antigravity)
+   * ========================================================= */
+  .tools-section {
+    background: var(--white);
+    border-bottom: 1.5px solid var(--border-soft);
+  }
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .tool-card {
+    border: 1.5px solid rgba(15, 23, 42, 0.12);
+    border-radius: 22px;
+    padding: 26px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .tool-card.c1 { background: #eff6ff; }
+  .tool-card.c2 { background: #e0f2fe; }
+  .tool-card.c3 { background: #eef2ff; }
+  .tool-card h3 {
+    font-size: 24px;
+    font-weight: 700;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid rgba(15, 23, 42, 0.12);
+  }
+  .tool-step {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .tool-step b {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: var(--blue);
+    color: var(--white);
+    display: inline-grid;
+    place-items: center;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  /* =========================================================
+   * 6. BAIXAR O ARQUIVO
+   * ========================================================= */
+  .buy-section {
+    background: var(--bg);
+    border-bottom: 1.5px solid var(--border-soft);
+  }
+  .buy-card {
+    background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%);
+    border: var(--border-strong);
+    border-radius: 30px;
+    box-shadow: var(--shadow-pop);
+    padding: 44px 40px 0;
+    display: grid;
+    grid-template-columns: 0.84fr 1.16fr;
+    gap: 36px;
+    align-items: end;
+    overflow: hidden;
+  }
+  .buy-char {
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  .buy-content {
+    padding-bottom: 44px;
+  }
+  .big-price {
+    font-size: clamp(50px, 7vw, 72px);
+    line-height: 1;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 8px 0 4px;
+  }
+  .price-sub-tag {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--blue-deep);
+    margin-bottom: 18px;
+  }
+  .buy-desc {
+    font-size: 16.5px;
+    color: var(--ink-soft);
+    margin-bottom: 26px;
+    max-width: 460px;
+  }
+  .buy-content .cta-btn {
+    width: 100%;
+    max-width: 390px;
+    font-size: 17px;
+    padding: 20px 28px;
+  }
+  .buy-note {
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--ink-muted);
+    max-width: 440px;
+  }
+
+  /* =========================================================
+   * 8. DÚVIDAS FREQUENTES (FAQ COM REGRAS COMERCIAIS CLARAS)
+   * ========================================================= */
+  .faq-section {
+    background: var(--white);
+    border-bottom: 1.5px solid var(--border-soft);
+  }
+  .faq-list {
+    max-width: 760px;
+    margin: 0 auto;
+    display: grid;
+    gap: 12px;
+  }
+  details {
+    background: var(--bg);
+    border: 1.5px solid rgba(15, 23, 42, 0.10);
+    border-radius: 18px;
+    padding: 20px 24px;
+  }
+  summary {
+    font-weight: 700;
+    font-size: 16.5px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+";
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--blue);
+    flex-shrink: 0;
+  }
+  details[open] summary::after { content: "−"; }
+  details p {
+    margin-top: 12px;
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+
+  .so-celular { display: none; }
+  @media (hover: none) and (pointer: coarse) and (max-width: 880px) {
+    .so-computador { display: none; }
+    button.so-celular { display: inline-flex; }
+    p.so-celular { display: block; }
+  }
+  .aviso { font-size: 14px; color: var(--ink-soft); }
+  .aviso a, .buy-note a { color: var(--blue-deep); font-weight: 700; text-underline-offset: 3px; }
+  .buy-content .aviso { margin-top: 14px; }
+  .frase {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    max-width: 390px;
+    margin-bottom: 18px;
+    padding: 14px 16px;
+    font: 700 15px/1.3 "Plus Jakarta Sans", sans-serif;
+    text-align: left;
+    color: var(--ink);
+    background: var(--white);
+    border: 1.5px dashed rgba(15, 23, 42, 0.35);
+    border-radius: 14px;
+    cursor: pointer;
+  }
+  .frase b { color: var(--blue-deep); flex-shrink: 0; }
+  .tool-step { font-weight: 500; line-height: 1.4; }
+  .tool-card { justify-content: flex-start; }
+  .tool-paga { font-size: 14px; color: var(--ink-soft); }
+  .tool-link { margin-top: auto; padding: 10px 2px 0; font-size: 15px; font-weight: 700; color: var(--blue-deep); text-underline-offset: 4px; }
+  .tools-nota { margin-top: 22px; text-align: center; font-size: 15px; color: var(--ink-soft); }
+
+  /* RODAPÉ */
+  footer {
+    padding: 36px 22px 52px;
+    text-align: center;
+    background: var(--bg);
+    font-size: 14px;
+    color: var(--ink-muted);
+  }
+  footer strong { color: var(--ink); }
+
+  /* Animação sutil ao rolar */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 880px) {
+    .hero { padding: 32px 0 56px; }
+    .hero-grid, .benefits-grid, .steps-grid, .tools-grid, .buy-card {
+      grid-template-columns: 1fr;
+    }
+    .hero-grid { gap: 32px; }
+    .hero-buy { align-items: stretch; }
+    .price-inline { justify-content: center; }
+    .cta-btn { width: 100%; }
+    .mascot-card { max-width: 280px; margin: 0 auto; }
+    section.pad { padding: 68px 0; }
+    .sec-head { margin-bottom: 36px; }
+    .buy-card { padding: 32px 22px 0; text-align: center; }
+    .buy-content { order: -1; padding-bottom: 12px; }
+    .buy-desc, .buy-note, .frase { margin-left: auto; margin-right: auto; }
+    .buy-content .cta-btn { max-width: 100%; }
+    .buy-char { max-width: 340px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 1. PRIMEIRA DOBRA (HERO) -->
+<section class="hero">
+  <div class="mesh-bg"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="brand-pill"><span class="dot"></span>Ooutro Agente 🖖🏾</div>
+      <h1 class="display">Seu primeiro agente de IA em cerca de <span class="hl-time">30 minutos.</span></h1>
+      <p class="hero-sub">Uma inteligência artificial que entende o que você faz, conhece sua rotina e te ajuda a executar tarefas do seu dia a dia.</p>
+      <p class="hero-comp">Você baixa um único arquivo, responde algumas perguntas e monta seu próprio ambiente de trabalho com IA. Mesmo que nunca tenha usado um agente antes.</p>
+
+      <div class="hero-buy">
+        <a class="cta-btn so-computador" href="/agente/ooutro-agente.md" download="ooutro-agente.md">BAIXAR GRÁTIS</a>
+        <button class="cta-btn so-celular mandar" type="button">MANDAR PARA O MEU COMPUTADOR</button>
+        <p class="so-celular aviso">É grátis e roda no computador. Mande o link para você e abra lá.</p>
+      </div>
+
+      <p class="hero-note" style="margin-top: 20px;">Tempo estimado com o aplicativo instalado e a conta configurada. Compatível com Claude Code, Codex e Antigravity.</p>
+    </div>
+
+    <div class="mascot-stage">
+      <div class="mascot-card">
+        <img class="mascot-img" src="/agente/assets/mesa/robo.webp" width="900" height="900" alt="Robô de papel com a sigla IA no peito, acenando">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. SEÇÃO DE BENEFÍCIOS -->
+<section class="pad benefits-section" id="beneficios">
+  <div class="wrap">
+    <div class="sec-head fade-up">
+      <span class="eyebrow">Na prática</span>
+      <h2 class="display">O que você vai construir nesses 30 minutos?</h2>
+    </div>
+
+    <div class="benefits-grid">
+      <div class="benefit-card fade-up">
+        <div class="b-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.8 5-5.5 8-5.5s6.2 1.7 8 5.5"/></svg>
+        </div>
+        <p>Um agente que conhece seu trabalho e suas preferências.</p>
+      </div>
+
+      <div class="benefit-card fade-up">
+        <div class="b-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+        </div>
+        <p>Um ambiente organizado com suas próprias informações.</p>
+      </div>
+
+      <div class="benefit-card fade-up">
+        <div class="b-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        </div>
+        <p>Quatro habilidades prontas: melhorar um pedido, pesquisar, ensinar tarefa nova e se atualizar.</p>
+      </div>
+
+      <div class="benefit-card fade-up">
+        <div class="b-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+        </div>
+        <p>Uma folha de onde vocês pararam, para continuar amanhã.</p>
+      </div>
+
+      <div class="benefit-card fade-up">
+        <div class="b-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5.2L20 10.5l-4.2 3.8 1.1 5.7L12 17.2 7.1 20l1.1-5.7L4 10.5l5.6-2.3L12 3z"/></svg>
+        </div>
+        <p>Sua primeira habilidade personalizada.</p>
+      </div>
+
+      <div class="benefit-card fade-up">
+        <div class="b-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.3 2.3 4.8-5.2"/></svg>
+        </div>
+        <p>Uma tarefa real do seu dia a dia executada com IA.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. SEÇÃO DE FUNCIONAMENTO -->
+<section class="pad how-section" id="como-funciona">
+  <div class="wrap">
+    <div class="sec-head fade-up">
+      <span class="eyebrow">Passo a passo</span>
+      <h2 class="display">Como funciona?</h2>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card fade-up">
+        <div class="step-num">01</div>
+        <h3 class="display">Baixe o arquivo</h3>
+        <p>Você baixa o Ooutro Agente aqui e coloca em uma pasta nova no seu computador.</p>
+      </div>
+
+      <div class="step-card fade-up">
+        <div class="step-num">02</div>
+        <h3 class="display">Resolva uma tarefa real</h3>
+        <p>A IA pergunta o que você faz, lê o material que você já tiver e resolve com você uma coisa do seu trabalho, na conversa.</p>
+      </div>
+
+      <div class="step-card fade-up">
+        <div class="step-num">03</div>
+        <h3 class="display">Aprove o plano</h3>
+        <p>Ela mostra o que quer guardar. Com o seu sim, organiza a pasta e aprende a repetir aquela tarefa do seu jeito.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. A MESA DO AGENTE: cena 3D em 7 momentos. Fonte em animacao/, gerada em assets/mesa.js -->
+<section class="mesa" id="story" aria-labelledby="mesa-titulo">
+  <div class="mesa-fixa">
+    <div class="wrap mesa-grade">
+      <h2 class="so-leitor" id="mesa-titulo">Como a IA trabalha com você, em 7 momentos</h2>
+      <ol class="mesa-momentos">
+        <li>
+          <img src="/agente/assets/mesa/1.webp" width="900" height="900" loading="lazy" alt="Robô de papel numa mesa vazia, com quatro conversas soltas em volta: tabela de preços, pedido da Ana, foto do cardápio e faço bolos.">
+          <h3 class="display">No chat, seu trabalho fica espalhado</h3>
+          <p>Um pedaço em cada conversa. A IA responde, mas copiar, salvar e juntar tudo fica com você.</p>
+        </li>
+        <li>
+          <img src="/agente/assets/mesa/2.webp" width="900" height="900" loading="lazy" alt="As conversas entraram numa pasta amarela chamada meu trabalho, junto com o arquivo ooutro-agente.">
+          <h3 class="display">A mesma IA, agora com uma pasta</h3>
+          <p>Você põe o arquivo do Ooutro Agente numa <mark style="--peca:#ffc928">pasta</mark>, abre no aplicativo de IA e escreve: lê e roda.</p>
+        </li>
+        <li>
+          <img src="/agente/assets/mesa/3.webp" width="900" height="900" loading="lazy" alt="O robô pergunta: o que você faz toda semana? As respostas são: bolo por encomenda, orçamento todo dia, trato por você.">
+          <h3 class="display">Ela pergunta, você responde</h3>
+          <p>Uma pergunta por vez, em português normal. Se tiver tabela de preços ou PDF, pode mandar.</p>
+        </li>
+        <li>
+          <img src="/agente/assets/mesa/4.webp" width="900" height="900" loading="lazy" alt="O robô segura uma folha com o plano: 3 pastas, um bilhete sobre você e 5 habilidades. No espaço da aprovação está escrito que falta o seu sim, e o carimbo espera na mesa.">
+          <h3 class="display">Ela mostra o plano e espera</h3>
+          <p>Você lê, corrige e decide. Nada é criado antes do seu sim.</p>
+          <button class="mesa-sim" type="button">Sim, pode montar</button>
+        </li>
+        <li>
+          <img src="/agente/assets/mesa/5.webp" width="900" height="900" loading="lazy" alt="A mesa agora tem três pastas, um bilhete amarelo e um painel com cinco cartões de habilidades.">
+          <h3 class="display">A mesa fica montada</h3>
+          <p>O <mark style="--peca:#ffe27a">bilhete</mark> conta quem você é. As <mark style="--peca:#bae6fd">pastas</mark> guardam o trabalho. As <mark style="--peca:#ff9a80">habilidades</mark> são tarefas que ela já sabe fazer.</p>
+        </li>
+        <li>
+          <img src="/agente/assets/mesa/6.webp" width="900" height="900" loading="lazy" alt="O robô segura o orçamento da Ana, corrigido para bolo para 12, com a marca de conferido.">
+          <h3 class="display">Ela faz, você confere</h3>
+          <p>IA erra. Aqui ela escreveu 10 e o pedido era 12. Leia antes de enviar e peça para corrigir.</p>
+        </li>
+        <li>
+          <img src="/agente/assets/mesa/7.webp" width="900" height="900" loading="lazy" alt="O sol nasceu, o calendário mostra amanhã, e a mesa continua montada, com o orçamento guardado na pasta.">
+          <h3 class="display">Amanhã, você não explica de novo</h3>
+          <p>É a mesma IA. O que mudou foi a mesa, e ela continua montada na sua pasta.</p>
+        </li>
+      </ol>
+      <div class="mesa-cena" aria-hidden="true"><img src="/agente/assets/mesa/1.webp" alt=""><canvas></canvas></div>
+      <div class="mesa-nav">
+        <button type="button" data-ir="-1" aria-label="Momento anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span class="mesa-conta" aria-live="polite">1 de 7</span>
+        <button type="button" data-ir="1" aria-label="Próximo momento"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+        <a class="mesa-pular" href="#baixar">Ir para o arquivo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. COMPATIBILIDADE -->
+<section class="pad tools-section">
+  <div class="wrap">
+    <div class="sec-head fade-up">
+      <span class="eyebrow">Como abrir</span>
+      <h2 class="display">Escolha um aplicativo e siga três passos</h2>
+      <p class="sec-lead">O mesmo arquivo serve nos três. Antes, crie uma pasta nova com o nome do seu trabalho e coloque o arquivo dentro.</p>
+    </div>
+
+    <div class="tools-grid">
+      <div class="tool-card c1 fade-up">
+        <h3 class="display">Claude</h3>
+        <p class="tool-paga">Precisa de plano pago, Pro ou maior.</p>
+        <div class="tool-step"><b>1</b><span>Entre em <strong>Code</strong>, escolha <strong>Local</strong> e abra a pasta</span></div>
+        <div class="tool-step"><b>2</b><span>Perto da caixa de mensagem, escolha <strong>Manual</strong></span></div>
+        <div class="tool-step"><b>3</b><span>Escreva <strong>lê o ooutro-agente.md e roda</strong></span></div>
+        <a class="tool-link" href="https://claude.com/download" target="_blank" rel="noopener">Baixar o Claude</a>
+      </div>
+
+      <div class="tool-card c2 fade-up">
+        <h3 class="display">Codex, no ChatGPT</h3>
+        <p class="tool-paga">Dá para começar no plano grátis, com limite de uso.</p>
+        <div class="tool-step"><b>1</b><span>Abra o <strong>Codex</strong> e crie um projeto com a pasta</span></div>
+        <div class="tool-step"><b>2</b><span>Perto da caixa de mensagem, escolha <strong>Ask for approval</strong></span></div>
+        <div class="tool-step"><b>3</b><span>Escreva <strong>lê o ooutro-agente.md e roda</strong></span></div>
+        <a class="tool-link" href="https://chatgpt.com/download" target="_blank" rel="noopener">Baixar o ChatGPT</a>
+      </div>
+
+      <div class="tool-card c3 fade-up">
+        <h3 class="display">Antigravity, do Google</h3>
+        <p class="tool-paga">Dá para começar grátis, com limite de uso.</p>
+        <div class="tool-step"><b>1</b><span>Clique em <strong>New Project</strong>, depois em <strong>Add Folder</strong></span></div>
+        <div class="tool-step"><b>2</b><span>Confira se o modo é <strong>Request Review</strong></span></div>
+        <div class="tool-step"><b>3</b><span>Escreva <strong>lê o ooutro-agente.md e roda</strong></span></div>
+        <a class="tool-link" href="https://antigravity.google/download" target="_blank" rel="noopener">Baixar o Antigravity</a>
+      </div>
+    </div>
+    <p class="tools-nota">O passo 2 faz a IA pedir permissão antes de mexer em qualquer arquivo.</p>
+  </div>
+</section>
+
+<!-- 6. BAIXAR. O botão entrega ooutro-agente.md, copiado para cá pelo montar.py -->
+<section class="pad buy-section" id="baixar">
+  <div class="wrap">
+    <div class="buy-card fade-up">
+      <img class="buy-char" src="/agente/assets/mesa/montada.webp" width="1100" height="1100" loading="lazy" alt="O robô com a mesa montada: pastas, bilhete, habilidades e o orçamento pronto">
+      <div class="buy-content">
+        <span class="eyebrow">Fase de teste</span>
+        <div class="big-price display">Grátis</div>
+        <div class="price-sub-tag">Sem cadastro.</div>
+        <p class="buy-desc">Baixe o arquivo, coloque numa pasta nova, abra essa pasta no aplicativo de IA e escreva a frase:</p>
+        <button class="frase" type="button"><span>lê o ooutro-agente.md e roda</span><b>copiar</b></button>
+        <a class="cta-btn so-computador" href="/agente/ooutro-agente.md" download="ooutro-agente.md">BAIXAR O ARQUIVO</a>
+        <button class="cta-btn so-celular mandar" type="button">MANDAR PARA O MEU COMPUTADOR</button>
+        <p class="so-celular aviso"><a href="/agente/ooutro-agente.md" download="ooutro-agente.md">Baixar no celular mesmo assim</a></p>
+        <p class="buy-note"><span class="versao">Versão 2.0, de 23/12/2026</span>. Testou? Me conta onde travou no <a href="https://ig.me/m/ooutropedro_" target="_blank" rel="noopener">direct do Instagram</a>. É isso que melhora a próxima. 🖖🏾</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. DÚVIDAS FREQUENTES -->
+<section class="pad faq-section" id="duvidas">
+  <div class="wrap">
+    <div class="sec-head fade-up">
+      <span class="eyebrow">Dúvidas frequentes</span>
+      <h2 class="display">Antes de começar</h2>
+    </div>
+
+    <div class="faq-list">
+      <details open>
+        <summary>Preciso pagar alguma coisa?</summary>
+        <p>O Ooutro Agente é grátis nesta fase de teste. O aplicativo de IA é à parte: o Claude pede plano pago (Pro ou maior). O Codex, do ChatGPT, e o Antigravity, do Google, têm uso grátis com limite.</p>
+      </details>
+      <details>
+        <summary>O que quer dizer fase de teste?</summary>
+        <p>O arquivo foi bem em conversas simuladas e agora está chegando às primeiras pessoas. No Windows ainda não foi testado. Se travar em algum passo, me conta no direct que eu corrijo.</p>
+      </details>
+      <details>
+        <summary>É seguro usar um arquivo baixado da internet?</summary>
+        <p>É um arquivo de texto: dá para abrir e ler tudo antes. Ele não instala programa e pede para a IA esperar o seu sim antes de criar qualquer coisa. Use uma pasta só para isso, sem senha, documento pessoal nem extrato de banco.</p>
+      </details>
+      <details>
+        <summary>Preciso saber programar para usar?</summary>
+        <p>Não. O Ooutro Agente foi pensado para quem hoje só usa IA no chat. Você coloca o arquivo em uma pasta, escreve a frase e responde às perguntas em português normal.</p>
+      </details>
+      <details>
+        <summary>Leva exatamente 30 minutos?</summary>
+        <p>30 minutos é uma estimativa considerando que o aplicativo de IA já está instalado e sua conta já está configurada. O tempo real pode variar conforme o seu projeto e o ritmo das suas respostas.</p>
+      </details>
+      <details>
+        <summary>Posso enviar PDFs ou minha identidade visual?</summary>
+        <p>Sim. Se você já tiver apresentação, tabela de preços, logo, cores ou outros documentos, pode mandar na conversa ou colocar na pasta. A IA lê o material e anota só o essencial no bilhete.</p>
+      </details>
+      <details>
+        <summary>Funciona para o meu tipo de trabalho?</summary>
+        <p>A IA começa perguntando o que você faz e resolve uma tarefa sua antes de montar qualquer coisa. As pastas, o bilhete e a primeira habilidade saem dessa conversa. Se não servir para o seu caso, você descobre logo no começo.</p>
+      </details>
+      <details>
+        <summary>Como recebo as versões novas?</summary>
+        <p>A mais nova fica sempre nesta página. Baixe, troque o arquivo na pasta e escreva a mesma frase. A IA mostra o que muda, guarda uma cópia e não mexe no que é seu sem o seu sim.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Ooutro Agente</strong> · criado por Pedro Hosken (@ooutropedro_) 🖖🏾</p>
+</footer>
+
+<script>
+// A mesa do agente. A rolagem escolhe o momento; a cena anda até ele no próprio ritmo.
+(() => {
+  const mesa = document.getElementById("story");
+  const itens = [...mesa.querySelectorAll(".mesa-momentos li")];
+  const parada = mesa.querySelector(".mesa-cena img");
+  const canvas = mesa.querySelector("canvas");
+  const conta = mesa.querySelector(".mesa-conta");
+  const [volta, avanca] = mesa.querySelectorAll(".mesa-nav button");
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)");
+  const N = itens.length;
+  // Segundos que cada passagem leva: tempo de ver uma peça por vez.
+  const RITMO = [3.4, 2.8, 2.4, 3.2, 3.6, 3.4];
+  let passo = -1, S = 0, cena = null, aVista = false, quadro = 0, antes = 0, parou = 0;
+  let soma = 0, vistos = 0;
+  const olho = { x: 0, y: 0 }, mira = { x: 0, y: 0 };
+
+  mesa.classList.add("viva");
+
+  const curso = () => mesa.offsetHeight - innerHeight;
+  function ler() {
+    const r = mesa.getBoundingClientRect();
+    const p = Math.min(0.999, Math.max(0, -r.top / Math.max(1, curso())));
+    mudar(Math.floor(p * N));
+  }
+  function mudar(n) {
+    if (n === passo) return;
+    passo = n;
+    itens.forEach((li, i) => li.classList.toggle("agora", i === n));
+    parada.src = `/agente/assets/mesa/${n + 1}.webp`;
+    conta.textContent = `${n + 1} de ${N}`;
+    volta.disabled = n === 0;
+    avanca.disabled = n === N - 1;
+    acordar();
+  }
+  function ir(n) {
+    n = Math.min(N - 1, Math.max(0, n));
+    const topo = mesa.getBoundingClientRect().top + scrollY;
+    scrollTo({ top: topo + ((n + 0.5) / N) * curso(), behavior: calmo.matches ? "instant" : "smooth" });
+  }
+  volta.addEventListener("click", () => ir(passo - 1));
+  avanca.addEventListener("click", () => ir(passo + 1));
+  mesa.querySelector(".mesa-sim").addEventListener("click", () => ir(passo + 1));
+
+  function medir() {
+    if (!cena) return;
+    const { width, height } = canvas.parentElement.getBoundingClientRect();
+    if (width && height) { cena.tamanho(width, height); acordar(); }
+  }
+  function acordar() {
+    parou = 0;
+    if (cena && aVista && !quadro && !document.hidden) { antes = 0; quadro = requestAnimationFrame(girar); }
+  }
+  function girar(agora) {
+    quadro = 0;
+    const real = antes ? agora - antes : 0;
+    const dt = Math.min(0.05, real / 1000);
+    antes = agora;
+    // Aparelho lento: a cada 40 quadros, se a média passar de 28 ms, alivia a cena.
+    if (real) { soma += real; if (++vistos === 40) { if (soma / 40 > 28) cena.aliviar(); soma = vistos = 0; } }
+    if (calmo.matches) { S = passo; cena.desenhar(S); return; }
+    const falta = passo - S;
+    if (Math.abs(falta) > 0.0005) {
+      const trecho = Math.min(N - 2, Math.floor(falta > 0 ? S : S - 0.0001));
+      const pressa = Math.max(1, Math.abs(falta) * 1.6 - 0.6) * (falta < 0 ? 1.8 : 1);
+      S += Math.sign(falta) * Math.min(Math.abs(falta), (dt / RITMO[Math.max(0, trecho)]) * pressa);
+      parou = 0;
+    } else { S = passo; parou += dt; }
+    olho.x += (mira.x - olho.x) * 0.06;
+    olho.y += (mira.y - olho.y) * 0.06;
+    cena.desenhar(S, agora / 1000, olho);
+    // Depois de 4 s parada, a cena descansa: nada distrai a leitura nem gasta bateria.
+    if (parou < 4 && aVista && !document.hidden) quadro = requestAnimationFrame(girar);
+  }
+
+  async function ligar() {
+    try {
+      cena = await window.MesaDoAgente.criar(canvas, { proporcaoMax: innerWidth < 860 ? 1.75 : 2 });
+      medir();
+      S = passo;
+      cena.desenhar(S, calmo.matches ? null : 0);
+      mesa.classList.add("com-3d");
+      canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); cena = null; mesa.classList.remove("com-3d"); });
+      acordar();
+    } catch (e) { /* sem WebGL ficam as imagens paradas, com o mesmo texto */ }
+  }
+  const perto = new IntersectionObserver((e) => {
+    if (!e.some((x) => x.isIntersecting)) return;
+    perto.disconnect();
+    const s = document.createElement("script");
+    s.src = "/agente/assets/mesa.js";
+    s.onload = ligar;
+    document.head.append(s);
+  }, { rootMargin: "1400px 0px" });
+  perto.observe(mesa);
+  new IntersectionObserver((e) => { aVista = e[0].isIntersecting; acordar(); }).observe(mesa);
+  document.addEventListener("visibilitychange", acordar);
+  new ResizeObserver(medir).observe(canvas.parentElement);
+  if (matchMedia("(hover: hover)").matches) mesa.addEventListener("pointermove", (e) => {
+    mira.x = e.clientX / innerWidth - 0.5; mira.y = e.clientY / innerHeight - 0.5; acordar();
+  });
+  addEventListener("scroll", ler, { passive: true });
+  addEventListener("resize", ler);
+  ler();
+  // Para testes: assume um momento exato.
+  mesa.irPara = (v) => { S = v; if (cena) cena.desenhar(S); };
+  mesa.estado = () => ({ passo, S, tem3d: mesa.classList.contains("com-3d"), rodando: !!quadro });
+})();
+
+// Copiar a frase e, no celular, mandar o link para o computador.
+const avisar = (el, texto) => { const antes = el.textContent; el.textContent = texto; setTimeout(() => { el.textContent = antes; }, 2200); };
+const copiar = async (texto) => { try { await navigator.clipboard.writeText(texto); return true; } catch { return false; } };
+document.querySelector(".frase").addEventListener("click", async (e) => {
+  const b = e.currentTarget.querySelector("b");
+  if (b.textContent === "copiar") avisar(b, (await copiar("lê o ooutro-agente.md e roda")) ? "copiado" : "selecione e copie");
+});
+document.querySelectorAll(".mandar").forEach((b) => b.addEventListener("click", async () => {
+  const url = document.querySelector('link[rel="canonical"]').href;
+  if (navigator.share) { try { await navigator.share({ title: "Ooutro Agente", url }); } catch { /* a pessoa fechou */ } return; }
+  if (b.textContent.startsWith("MANDAR")) avisar(b, (await copiar(url)) ? "LINK COPIADO" : "COPIE O LINK DO NAVEGADOR");
+}));
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("visible"); });
+}, { threshold: 0.01 });
+document.querySelectorAll(".fade-up").forEach((el) => observer.observe(el));
+</script>
+</body>
+</html>
