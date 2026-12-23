@@ -70,7 +70,7 @@
    * ========================================================= */
   .hero {
     position: relative;
-    padding: 52px 0 76px;
+    padding: 22px 0 76px;
     overflow: hidden;
     border-bottom: 1.5px solid var(--border-soft);
     background: var(--bg);
@@ -93,6 +93,38 @@
     100% { transform: translate(-2.5%, 2%) scale(1.05); }
   }
 
+  .topo {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 8px 28px;
+    margin-bottom: 56px;
+  }
+  .topo-marca { font-size: 21px; font-weight: 700; white-space: nowrap; }
+  .topo-nav { display: flex; gap: 6px; margin-left: auto; }
+  .topo a { text-decoration: none; font-weight: 700; font-size: 15px; white-space: nowrap; }
+  .topo-nav a { color: var(--ink); padding: 12px 11px; border-radius: 12px; }
+  .topo-nav a:hover { background: rgba(255, 255, 255, 0.65); }
+  .topo-baixar {
+    color: var(--ink);
+    background: var(--white);
+    border: var(--border-strong);
+    border-radius: 14px;
+    padding: 10px 16px;
+  }
+  .topo-baixar:hover { background: #dbeafe; }
+  .topo a:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  @media (max-width: 860px) {
+    .topo { flex-wrap: wrap; justify-content: space-between; gap: 8px 12px; margin-bottom: 30px; }
+    .topo-nav { order: 3; width: 100%; margin: 0; gap: 0; justify-content: space-between; border-top: 1.5px solid var(--border-soft); }
+    .topo-nav a { font-size: 14px; padding: 13px 0; }
+  }
+  @media (max-width: 380px) {
+    .topo-marca { font-size: 19px; }
+    .topo-nav a { font-size: 13px; }
+  }
+
   .hero-grid {
     position: relative;
     z-index: 2;
@@ -100,26 +132,6 @@
     grid-template-columns: 1.18fr 0.82fr;
     gap: 48px;
     align-items: center;
-  }
-  .brand-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    background: var(--white);
-    border: 1.5px solid var(--border-soft);
-    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
-    border-radius: 999px;
-    padding: 7px 16px;
-    font-weight: 700;
-    font-size: 13px;
-    color: var(--ink);
-    margin-bottom: 24px;
-  }
-  .brand-pill .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--blue);
   }
 
   h1 {
@@ -150,34 +162,6 @@
     margin-bottom: 28px;
   }
 
-  /* Bloco de preço + CTA na primeira dobra */
-  .hero-buy {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-  }
-  .price-inline {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 12px;
-    background: var(--white);
-    border: 1.5px solid rgba(37, 99, 235, 0.22);
-    border-radius: 16px;
-    padding: 10px 18px;
-    box-shadow: 0 8px 22px rgba(37, 99, 235, 0.08);
-  }
-  .price-inline .val {
-    font-size: 32px;
-    font-weight: 700;
-    line-height: 1;
-    color: var(--ink);
-  }
-  .price-inline .sub {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--blue);
-  }
 
   .cta-btn {
     display: inline-flex;
@@ -741,8 +725,6 @@
       grid-template-columns: 1fr;
     }
     .hero-grid { gap: 32px; }
-    .hero-buy { align-items: stretch; }
-    .price-inline { justify-content: center; }
     .cta-btn { width: 100%; }
     .mascot-card { max-width: 280px; margin: 0 auto; }
     section.pad { padding: 68px 0; }
@@ -759,21 +741,24 @@
 
 <!-- 1. PRIMEIRA DOBRA (HERO) -->
 <section class="hero">
+  <header class="topo wrap">
+    <span class="topo-marca display">Ooutro Agente 🖖🏾</span>
+    <nav class="topo-nav" aria-label="Seções da página">
+      <a href="#beneficios">O que vem</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#como-abrir">Como abrir</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="topo-baixar" href="#baixar">Baixar grátis</a>
+  </header>
   <div class="mesh-bg"></div>
   <div class="wrap hero-grid">
     <div>
-      <div class="brand-pill"><span class="dot"></span>Ooutro Agente 🖖🏾</div>
       <h1 class="display">Seu primeiro agente de IA em cerca de <span class="hl-time">30 minutos.</span></h1>
       <p class="hero-sub">Uma inteligência artificial que entende o que você faz, conhece sua rotina e te ajuda a executar tarefas do seu dia a dia.</p>
       <p class="hero-comp">Você baixa um único arquivo, responde algumas perguntas e monta seu próprio ambiente de trabalho com IA. Mesmo que nunca tenha usado um agente antes.</p>
 
-      <div class="hero-buy">
-        <a class="cta-btn so-computador" href="/agente/ooutro-agente.md" download="ooutro-agente.md">BAIXAR GRÁTIS</a>
-        <button class="cta-btn so-celular mandar" type="button">MANDAR PARA O MEU COMPUTADOR</button>
-        <p class="so-celular aviso">É grátis e roda no computador. Mande o link para você e abra lá.</p>
-      </div>
-
-      <p class="hero-note" style="margin-top: 20px;">Tempo estimado com o aplicativo instalado e a conta configurada. Compatível com Claude Code, Codex e Antigravity.</p>
+      <p class="hero-note" style="margin-top: 20px;">Grátis, em fase de teste. Roda no computador. Tempo estimado com o aplicativo instalado e a conta configurada. Compatível com Claude Code, Codex e Antigravity.</p>
     </div>
 
     <div class="mascot-stage">
@@ -923,7 +908,7 @@
 </section>
 
 <!-- 5. COMPATIBILIDADE -->
-<section class="pad tools-section">
+<section class="pad tools-section" id="como-abrir">
   <div class="wrap">
     <div class="sec-head fade-up">
       <span class="eyebrow">Como abrir</span>
