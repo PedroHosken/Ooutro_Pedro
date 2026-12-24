@@ -1144,5 +1144,13 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.01 });
 document.querySelectorAll(".fade-up").forEach((el) => observer.observe(el));
 </script>
+<script>
+window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+va("beforeSend", (e) => ({ ...e, url: e.url.replace(/\/agente\/(?=$|[?#])/, "/agente") }));
+const contar = (seletor, path) => document.querySelectorAll(seletor).forEach((el) => el.addEventListener("click", () => va("pageview", { path })));
+contar("a[download]", "/agente/baixou");
+contar(".mandar", "/agente/mandar-para-o-computador");
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
