@@ -121,6 +121,17 @@ u{text-decoration:none;font-size:max(11px,calc(11.500*var(--p)));font-weight:800
 .fo{background:linear-gradient(#1c5a51,#0F3B36);border-radius:calc(5*var(--u));box-shadow:0 0 0 calc(.8*var(--u)) var(--pri);padding:calc(5*var(--u));width:min(100%,calc(96*var(--u)));max-height:100%;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:calc(3.4*var(--u));text-align:center}
 .cola{width:100%;display:flex;flex-direction:column;gap:calc(1.6*var(--u))}.cola>div{display:flex;align-items:center;gap:calc(3*var(--u));background:var(--k);border-radius:calc(3*var(--u));padding:calc(1*var(--u)) calc(3*var(--u)) 0;text-align:left}.cola>div>svg{width:calc(16*var(--u));flex:none}.cola b{font:700 calc(6*var(--u))/1.1 var(--tit);display:block}.cola span{display:block;font-size:max(13px,calc(4*var(--u)));line-height:1.25;font-weight:600}
 @media(orientation:landscape) and (min-width:600px){.fo:has(.cola){width:min(100%,calc(170*var(--u)))}.cola{display:grid;grid-template-columns:1fr 1fr}#scr>.foot{width:40%}.rostos{--n:3!important}.rostos:has(button:nth-child(4):last-child),.rostos:has(button:nth-child(2):last-child){--n:2!important}}
+
+/* carta com espessura, em 3D */
+.giro{perspective:calc(230*var(--u))}.c3{position:relative;width:calc(50*var(--u));height:calc(66*var(--u));transform-style:preserve-3d}.c3>*{position:absolute;inset:0;border-radius:calc(4.5*var(--u));backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.c3 .fv{transform:translateZ(calc(1.3*var(--u)))}.c3 .ff{transform:rotateY(180deg) translateZ(calc(1.3*var(--u)))}.c3 u{background:#d9c49a;backface-visibility:visible;-webkit-backface-visibility:visible;inset:1px}
+.c3 u:nth-of-type(1){transform:translateZ(calc(-1*var(--u)))}.c3 u:nth-of-type(2){transform:translateZ(calc(-.5*var(--u)))}.c3 u:nth-of-type(4){transform:translateZ(calc(.5*var(--u)))}.c3 u:nth-of-type(5){transform:translateZ(calc(1*var(--u)))}
+.c3.virou{transform:rotateY(180deg)}.c3 .ct{box-shadow:inset 0 0 0 calc(var(--w)*.035*var(--u)) #FFF4DF}
+
+/* celular em pé: nome inteiro por cima, cola com o botão sempre à vista */
+@media(max-width:560px){.mp{grid-template-areas:"n n" "a g" "v v";row-gap:1px}.mp .n{font-size:12px;letter-spacing:-.02em;text-align:center}.vd u{font-size:12px}
+.fo{padding-top:calc(4*var(--u));gap:calc(2.4*var(--u))}.fo>.btn{position:sticky;bottom:0;z-index:2;box-shadow:0 calc(4*var(--p)) 0 #0006,0 0 0 calc(3*var(--u)) #0F3B36}.cola{gap:calc(1.2*var(--u))}.cola>div>svg{width:calc(13*var(--u))}}
+@media(max-width:560px){.mesa:has(.mp:nth-child(6)) .mp{grid-template-areas:"n n" "g v";grid-template-columns:auto minmax(0,1fr);padding:4px 5px 5px}.mesa:has(.mp:nth-child(6)) .mp .av{display:none}.mesa:has(.mp:nth-child(6)) .vd{margin:0;justify-content:flex-end}}
 </style></head><body><canvas id="po"></canvas><div id="app"><header id="hud"></header><main id="scr"></main></div><canvas id="cf"></canvas><script>
 /* Os suspeitos: dez bichos brasileiros mascarados, com humor. Desenho próprio. */
 const Bicho = (() => {
@@ -150,12 +161,16 @@ const Bicho = (() => {
 const Som = (() => {
   let ac, out, noise, velho = 0, modo = 0; /* 0 música e efeitos, 1 só efeitos, 2 mudo */
   try { modo = localStorage.getItem('al-mudo') === '1' ? 2 : +localStorage.getItem('al-som') || 0; } catch (e) { }
-  function on() {
-    try {
-      if (!ac) {
+  function cria() {
+        if (ac) return;
         ac = new (window.AudioContext || window.webkitAudioContext)(); out = ac.createDynamicsCompressor(); out.connect(ac.destination);
         noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-      }
+  }
+  /* criar o áudio custa caro: sai do primeiro toque e vai para logo depois de abrir, em silêncio */
+  function prepara() { try { if (modo < 2) { cria(); return ac; } } catch (e) { } }
+  function on() {
+    try {
+      cria();
       if (ac.state !== 'running') { const a = ac; ac.resume().then(() => { if (typeof Trilha !== 'undefined') Trilha.acorda(a); }).catch(() => { }); setTimeout(() => { if (a !== ac || document.hidden) return; if (ac.state === 'running') velho = 0; else if (++velho > 1) { try { ac.close(); } catch (e) { } ac = null; velho = 0; } }, 700); } /* o Safari às vezes não acorda o som depois de bloquear o iPad: o próximo toque cria outro */
       if (typeof Trilha !== 'undefined') Trilha.acorda(ac);
     } catch (e) { }
@@ -187,7 +202,7 @@ const Som = (() => {
   if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { try { if (ac) document.hidden ? ac.suspend() : ac.resume(); } catch (e) { } });
   const buzz = p => { try { if (modo < 2 && navigator.vibrate) navigator.vibrate(p); } catch (e) { } };
   let lock; async function awake() { try { if (navigator.wakeLock && !lock) { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); } } catch (e) { lock = null; } }
-  return { on, play, buzz, awake, get mute() { return modo === 2; }, get modo() { return modo; }, get nome() { return ['Música e efeitos', 'Só os efeitos', 'Tudo mudo'][modo]; }, get icone() { return ['musica', 'on', 'off'][modo]; },
+  return { on, prepara, play, buzz, awake, get mute() { return modo === 2; }, get modo() { return modo; }, get nome() { return ['Música e efeitos', 'Só os efeitos', 'Tudo mudo'][modo]; }, get icone() { return ['musica', 'on', 'off'][modo]; },
     toggle() { modo = (modo + 1) % 3; try { localStorage.setItem('al-som', modo); localStorage.setItem('al-mudo', modo === 2 ? '1' : '0'); } catch (e) { } if (typeof Trilha !== 'undefined') Trilha.ajusta(); aviso(); return modo; } };
   function aviso() { let d = document.getElementById('avsom'); if (d) d.remove(); d = document.createElement('div'); d.id = 'avsom'; d.setAttribute('role', 'status'); d.textContent = ['Música e efeitos', 'Só os efeitos', 'Tudo mudo'][modo]; d.style.cssText = 'position:fixed;z-index:60;left:50%;top:max(66px,calc(env(safe-area-inset-top) + 60px));transform:translateX(-50%);background:#120c18ee;color:#fff;font:800 17px system-ui,sans-serif;padding:11px 20px;border-radius:99px;pointer-events:none'; document.body.appendChild(d); setTimeout(() => d.remove(), 1300); }
 })();
@@ -362,16 +377,17 @@ const Trilha = (() => {
     try { const u = URL.createObjectURL(new Blob([EstudioTrilha.toString() + ';onmessage=e=>{const r=EstudioTrilha(e.data),b=[];for(const k in r.cam)b.push(r.cam[k].L.buffer,r.cam[k].R.buffer);postMessage({sr:r.sr,n:r.n,dur:r.dur,cam:r.cam},b)}'], { type: 'text/javascript' })), w = new Worker(u); w.onmessage = e => { w.terminate(); URL.revokeObjectURL(u); pronto(e.data); }; w.onerror = () => { w.terminate(); aqui(); }; w.postMessage(nome); } catch (e) { aqui(); }
   }
   function monta() {
-    if (!ac || fontes || Som.modo) return; if (!dados && !bufs) return grava(); if (ac.state !== 'running') return;
+    if (!ac || fontes || Som.modo) return; if (!dados && !bufs) return grava();
     try {
       if (!bufs) { bufs = {}; for (const k in dados.cam) { const b = ac.createBuffer(2, dados.n, dados.sr); b.getChannelData(0).set(dados.cam[k].L); b.getChannelData(1).set(dados.cam[k].R); bufs[k] = b; } dados = { dur: dados.dur }; }
+      if (ac.state !== 'running') return;
       mestre = ac.createGain(); mestre.gain.value = 0; baixa = ac.createGain(); filtro = ac.createBiquadFilter(); filtro.type = 'lowpass'; filtro.Q.value = .3; filtro.frequency.value = 14000; filtro.connect(mestre).connect(baixa).connect(ac.destination);
       ganho = {}; const f = {}; t0 = ac.currentTime + .08; for (const k in bufs) { const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = bufs[k]; s.loop = true; g.gain.value = 0; s.connect(g).connect(filtro); s.start(t0); ganho[k] = g; f[k] = s; } fontes = f; volta = 0; mistura(.9);
       clearInterval(tm); tm = setInterval(() => { if (!fontes || ac.state !== 'running') return; const v = Math.floor((ac.currentTime - t0) / dados.dur); if (v !== volta) { volta = v; mistura(.35); } }, 400);
     } catch (e) { fontes = null; }
   }
   return {
-    comeca(n) { nome = n; if (!Som.modo) setTimeout(grava, 500); }, acorda(c) { if (c !== ac) { ac = c; fontes = null; } if (!fontes) monta(); }, ajusta() { if (!fontes) monta(); mistura(.2); },
+    comeca(n) { nome = n; setTimeout(() => { ac = ac || Som.prepara(); if (!Som.modo) grava(); }, 350); }, acorda(c) { if (c !== ac) { ac = c; fontes = null; } if (!fontes) monta(); }, ajusta() { if (!fontes) monta(); mistura(.2); },
     clima(k) { if (k === clima) return; clima = k; mistura(k === 'festa' || k === 'tensa' ? .3 : .6); },
     abaixa(k) { const d = BAIXA[k]; if (!d || !fontes) return; const t = ac.currentTime, g = baixa.gain; g.cancelScheduledValues(t); g.setTargetAtTime(.32, t, .05); g.setTargetAtTime(1, t + d, .45); },
     get estado() { return { nome, clima, tocando: !!fontes, volta, ganho: fontes ? Object.fromEntries(Object.entries(ganho).map(([k, g]) => [k, +g.gain.value.toFixed(2)])) : null, mestre: fontes ? +mestre.gain.value.toFixed(3) : 0 }; }, get saida() { return baixa; }
@@ -400,7 +416,8 @@ function inicia(J) {
   /* encolhe: nomes para caber na linha, e o miolo inteiro se o texto for longo */
   function cabe() {
     const m = $('.mid', scr); $$('[data-fit]', scr).forEach(e => { e.style.fontSize = ''; const w = e.parentElement.clientWidth * (+e.dataset.fit || 1); if (e.scrollWidth > w || e.offsetWidth > w) { const f = parseFloat(getComputedStyle(e).fontSize), r = Math.max(e.scrollWidth, e.offsetWidth); e.style.fontSize = Math.floor(f * w / r * .98) + 'px'; } });
-    if (!m || m.dataset.rola !== undefined) return; m.style.removeProperty('--u'); m.style.removeProperty('--p'); const u = parseFloat(getComputedStyle(m).width) && medeU(); for (let k = .96; k > .6 && m.scrollHeight > m.clientHeight + 1; k -= .04) { m.style.setProperty('--u', u * k + 'px'); m.style.setProperty('--p', Math.max(1, u * k / 4.3) + 'px'); }
+    if (!m || m.dataset.rola !== undefined) return; m.style.gap = ''; m.style.removeProperty('--u'); m.style.removeProperty('--p'); const u = parseFloat(getComputedStyle(m).width) && medeU(); for (let k = .96; k > .6 && m.scrollHeight > m.clientHeight + 1; k -= .04) { m.style.setProperty('--u', u * k + 'px'); m.style.setProperty('--p', Math.max(1, u * k / 4.3) + 'px'); }
+    if (m.scrollHeight > m.clientHeight + 1) m.style.gap = '2px';
   }
   const medeU = () => { const d = document.createElement('i'); d.style.cssText = 'position:absolute;visibility:hidden;width:calc(100*var(--u))'; document.body.appendChild(d); const w = d.getBoundingClientRect().width / 100; d.remove(); return w; };
   const cads = {
@@ -420,7 +437,7 @@ function inicia(J) {
   function vai(t) { tela = t; Som.play('tap'); draw(); }
   function topo() { hud.innerHTML = (tela === 'jogo' ? J.hud(S) : '') + '<span class="esp"></span>' + ib('mudo', Som.icone, 'Som: ' + Som.nome) + (tela === 'capa' ? '' : ib('capa', 'casa', 'Ir para o começo (a partida fica salva)')); }
   function draw() {
-    seq++; fast = null; const v = tela === 'jogo' ? J.telas[S.f](S) : cads[tela](); acts = v.acts || {}; topo(); scr.className = v.cls || ''; scr.innerHTML = v.html; document.body.dataset.p = tela === 'jogo' ? S.f : tela; document.body.dataset.t = tela === 'jogo' && J.tom ? J.tom(S) : ''; Trilha.clima(tela === 'jogo' ? J.clima(S) : 'menu'); cabe(); t0 = Date.now();
+    seq++; fast = null; const v = tela === 'jogo' ? J.telas[S.f](S) : cads[tela](); acts = v.acts || {}; topo(); scr.className = v.cls || ''; scr.innerHTML = v.html; document.body.dataset.p = tela === 'jogo' ? S.f : tela; if (scr.animate && !RM) scr.animate([{ transform: 'perspective(1400px) translateZ(-90px) rotateX(5deg)', opacity: .25 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: 'ease-out' }); document.body.dataset.t = tela === 'jogo' && J.tom ? J.tom(S) : ''; Trilha.clima(tela === 'jogo' ? J.clima(S) : 'menu'); cabe(); t0 = Date.now();
     if (tela === 'jogo' && S.f === 'fim') ls.del(KEY);
     if (v.depois) { busy = true; const my = seq; Promise.resolve(v.depois(S)).then(() => { if (my === seq) { busy = false; fast = null; cabe(); scr.classList.add('pronto'); t0 = Date.now(); } }); } else { busy = false; scr.classList.add('pronto'); }
   }
@@ -664,7 +681,7 @@ const J = (() => {
       if (!eu(s, al)) return { html: mid + '</div><div class="foot"></div>', depois: robo(1200, { t: 'deixa' }) };
       return { html: `${mid}${mao(s, al, 23)}</div><div class="foot">${B.map(p => bot(p, al)).join('')}${ir({ t: 'deixa' }, k === 'vila' ? 'Aceitar e perder um disfarce' : 'Deixar levar', 'sec')}</div>` };
     },
-    prova: s => { const { i, p, por, v } = s.prova; return { cls: 'prova', html: `<div class="mid"><h2 id="tt">${N(s, por)} duvidou!</h2><div class="giro" id="gi">${ct(-1, 50)}</div><div id="rs" style="visibility:hidden"><h1 class="car ${v ? 'ver' : ''}">${v ? 'É verdade!' : 'Cara de pau!'}</h1><p class="tx">${v ? `${N(s, i)} era mesmo ${art(p)} e troca essa carta por outra. ${N(s, por)} perde um disfarce.` : `${N(s, i)} não era ${art(p)} coisa nenhuma, e perde um disfarce.`}</p>${v && !solo(s) ? `<p class="mini">${esc(s.pl[i].n)}: para ver a carta nova, toque no olho lá em cima.</p>` : ''}</div></div><div class="foot">${ir({ t: 'prova' }, 'Seguir')}</div>`, depois: async () => { Som.play('drum', 1.3); J.an($('#gi'), Array.from({ length: 9 }, (_, k) => ({ transform: `rotate(${k % 2 ? 3 : -3}deg) scale(${1 + k * .012})` })), { duration: 1300 }); await J.wait(1350); const g = $('#gi'); g.innerHTML = v ? ct(p, 50) : `<div class="ct ri" style="--w:50;--k:#6b4526">${A.pau(undefined, 'ri')}</div>`; J.an(g, [{ transform: 'rotateY(90deg) scale(1.1)' }, { transform: 'rotateY(-12deg) scale(1.12)' }, { transform: 'none' }], { duration: 480 }); $('#rs').style.visibility = ''; J.an($('#rs h1'), [{ transform: 'scale(2.4) rotate(-14deg)', opacity: 0 }, { transform: 'scale(.92) rotate(-5deg)', opacity: 1 }, { transform: 'none' }], { duration: 420 }); if (v) Som.play('right'); else { Som.play('boom'); Som.buzz(120); J.em(g, { n: 70, v: 16 }); } await J.wait(700); } }; },
+    prova: s => { const { i, p, por, v } = s.prova; return { cls: 'prova', html: `<div class="mid"><h2 id="tt">${N(s, por)} duvidou!</h2><div class="giro"><div class="c3" id="gi"><div class="fv">${ct(-1, 50)}</div>${'<u></u>'.repeat(5)}<div class="ff"></div></div></div><div id="rs" style="visibility:hidden"><h1 class="car ${v ? 'ver' : ''}">${v ? 'É verdade!' : 'Cara de pau!'}</h1><p class="tx">${v ? `${N(s, i)} era mesmo ${art(p)} e troca essa carta por outra. ${N(s, por)} perde um disfarce.` : `${N(s, i)} não era ${art(p)} coisa nenhuma, e perde um disfarce.`}</p>${v && !solo(s) ? `<p class="mini">${esc(s.pl[i].n)}: para ver a carta nova, toque no olho lá em cima.</p>` : ''}</div></div><div class="foot">${ir({ t: 'prova' }, 'Seguir')}</div>`, depois: async () => { Som.play('drum', 1.3); J.an($('#gi'), Array.from({ length: 9 }, (_, k) => ({ transform: `rotate(${k % 2 ? 3 : -3}deg) scale(${1 + k * .012})` })), { duration: 1300 }); await J.wait(1350); const g = $('#gi'); $('.ff', g).innerHTML = v ? ct(p, 50) : `<div class="ct ri" style="--w:50;--k:#6b4526">${A.pau(undefined, 'ri')}</div>`; g.classList.add('virou'); J.an(g, [{ transform: 'rotateY(0deg)' }, { transform: 'translateY(-9%) rotateX(14deg) rotateY(330deg) scale(1.16)', offset: .55 }, { transform: 'rotateY(552deg) scale(1.05)', offset: .85 }, { transform: 'rotateY(540deg)' }], { duration: 950, easing: 'cubic-bezier(.3,.1,.3,1)' }); Som.play('whoosh'); await J.wait(620); $('#rs').style.visibility = ''; J.an($('#rs h1'), [{ transform: 'scale(2.4) rotate(-14deg)', opacity: 0 }, { transform: 'scale(.92) rotate(-5deg)', opacity: 1 }, { transform: 'none' }], { duration: 420 }); if (v) Som.play('right'); else { Som.play('boom'); Som.buzz(120); J.em(g, { n: 70, v: 16 }); } await J.wait(700); } }; },
     perde: s => {
       const { i, por } = s.perde, pq = { duvida: 'Duvidou à toa.', mentira: 'A mentira caiu.', vila: 'O escândalo da Vilã pegou.', dna: `${N(s, s.a.de)} pagou 7 moedas pelo teste de DNA.` }[por];
       if (!eu(s, i)) return { html: `<div class="mid"><p class="kick">${pq}</p>${quadro(s, i, 'sad', -1)}<p class="tx">${N(s, i)} escolhe qual disfarce cai...</p></div><div class="foot"></div>`, depois: robo(1200, { t: 'bot' }) };

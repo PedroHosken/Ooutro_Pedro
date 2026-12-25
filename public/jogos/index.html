@@ -7,8 +7,11 @@ body{background:radial-gradient(80% 50% at 50% 0,#56306b,transparent),#1B1430;ba
 h1{font:900 clamp(38px,8vmin,84px)/1 "Avenir Next",Futura,system-ui,sans-serif;letter-spacing:-.03em;text-align:center}
 .sub{font-size:clamp(16px,2.4vmin,24px);opacity:.85;text-align:center;margin-top:10px}
 main{display:grid;gap:clamp(12px,2.2vmin,24px);width:100%;max-width:620px}
-a{position:relative;display:flex;align-items:center;gap:clamp(14px,3vmin,28px);border-radius:clamp(20px,3.4vmin,34px);padding:clamp(12px,2.4vmin,26px);text-decoration:none;color:inherit;min-height:clamp(118px,19vh,230px);overflow:hidden;box-shadow:0 8px 0 #0005;transition:transform .15s}
-a:active{transform:translateY(5px) scale(.985)}
+a{position:relative;display:flex;align-items:center;gap:clamp(14px,3vmin,28px);border-radius:clamp(20px,3.4vmin,34px);padding:clamp(12px,2.4vmin,26px);text-decoration:none;color:inherit;min-height:clamp(118px,19vh,230px);box-shadow:0 8px 0 #0005;transition:transform .15s}
+main{perspective:1300px}a{transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));animation:entra .7s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i)*.09s)}@keyframes entra{from{transform:translateY(60px) rotateX(-55deg);opacity:0}}
+a::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at var(--mx,20%) var(--my,0%),#fff5,transparent 55%);opacity:var(--br,.35);transition:opacity .2s}
+a:active{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(.975)}a.vai{animation:vai .32s ease-in forwards;z-index:3}@keyframes vai{to{transform:translateZ(260px);opacity:0}}
+.l{--i:0}.m{--i:1}.d{--i:2}.c{--i:3}.d .num{animation:gir 5s ease-in-out infinite}@keyframes gir{0%,100%{transform:perspective(500px) rotateY(-16deg)}50%{transform:perspective(500px) rotateY(16deg)}}
 a svg{width:clamp(88px,15vmin,170px);flex:none;overflow:visible}
 a h2{font-size:clamp(25px,4.6vmin,46px);line-height:1.02;font-weight:900}
 a p{font-size:clamp(15px,2.1vmin,21px);line-height:1.3;margin-top:7px}
@@ -147,4 +150,7 @@ const A = (() => {
   const logo = `<svg viewBox="-22 -34 144 150">${`<g transform="translate(-16 14) rotate(-14 50 50) scale(.72)">${pau(1).replace(/<\/?svg[^>]*>/g, '')}</g><g transform="translate(46 8) rotate(14 50 50) scale(.72)">${pau(2).replace(/<\/?svg[^>]*>/g, '')}</g>`}<g class="cab">${pau(0, 'ri').replace(/<\/?svg[^>]*>/g, '')}</g></svg>`;
   return { VESTE, pau, I, logo };
 })();
-;document.getElementById('c').innerHTML=A.logo})()</script><script>if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/jogos/sw.js',{scope:'/jogos/'}).catch(function(){})</script></body></html>
+;document.getElementById('c').innerHTML=A.logo})()
+document.querySelectorAll('main a').forEach(e=>{const m=v=>{const r=e.getBoundingClientRect(),x=(v.clientX-r.left)/r.width,y=(v.clientY-r.top)/r.height;e.style.setProperty('--ry',(x-.5)*14+'deg');e.style.setProperty('--rx',(.5-y)*14+'deg');e.style.setProperty('--mx',x*100+'%');e.style.setProperty('--my',y*100+'%');e.style.setProperty('--br',.9)},z=()=>['--rx','--ry','--br'].forEach(k=>e.style.removeProperty(k));e.addEventListener('pointerdown',m);e.addEventListener('pointermove',m);['pointerleave','pointerup','pointercancel'].forEach(k=>e.addEventListener(k,z));
+e.addEventListener('click',v=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches||v.metaKey||v.ctrlKey)return;v.preventDefault();e.classList.add('vai');setTimeout(()=>{location.href=e.href},230)})});
+addEventListener('pageshow',()=>document.querySelectorAll('.vai').forEach(e=>e.classList.remove('vai')));</script><script>if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/jogos/sw.js',{scope:'/jogos/'}).catch(function(){})</script></body></html>
