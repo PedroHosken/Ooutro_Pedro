@@ -1,34 +1,32 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><title>Noite de Jogos</title><meta name="description" content="Cinco jogos de família para jogar em um aparelho só."><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1B1430"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="data:,"><style>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Jogos do Mestre</title><meta name="description" content="Quatro jogos de festa para jogar em um aparelho só."><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1B1430"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="data:,"><style>
 :root{--u:min(1vw,.5625vh)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{overflow-x:hidden}body{overflow:hidden}html,body{min-height:100%;background:#1B1430;color:#FFF3DC;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 body{background:radial-gradient(80% 50% at 50% 0,#56306b,transparent),#1B1430;background-attachment:fixed;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100vh;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));gap:clamp(16px,3vh,36px)}
-h1{font:900 clamp(38px,8vmin,84px)/1 "Avenir Next",Futura,system-ui,sans-serif;letter-spacing:-.03em;text-align:center}
+h1{font:900 clamp(38px,8vmin,84px)/1 "Avenir Next",Futura,system-ui,sans-serif;letter-spacing:-.03em;text-align:center}h1 b{font-weight:inherit;color:#F5E663}
 .sub{font-size:clamp(16px,2.4vmin,24px);opacity:.85;text-align:center;margin-top:10px}
 main{display:grid;gap:clamp(12px,2.2vmin,24px);width:100%;max-width:620px}
 a{position:relative;display:flex;align-items:center;gap:clamp(14px,3vmin,28px);border-radius:clamp(20px,3.4vmin,34px);padding:clamp(12px,2.4vmin,26px);text-decoration:none;color:inherit;min-height:clamp(106px,15vh,200px);box-shadow:0 8px 0 #0005;transition:transform .15s}
 main{perspective:1300px}a{transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));animation:entra .7s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i)*.09s)}@keyframes entra{from{transform:translateY(60px) rotateX(-55deg);opacity:0}}
 a::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at var(--mx,20%) var(--my,0%),#fff5,transparent 55%);opacity:var(--br,.35);transition:opacity .2s}
 a:active{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(.975)}a.vai{animation:vai .32s ease-in forwards;z-index:3}@keyframes vai{to{transform:translateZ(260px);opacity:0}}
-.i{--i:0}.l{--i:1}.m{--i:2}.d{--i:3}.c{--i:4}.d .num{animation:gir 5s ease-in-out infinite}@keyframes gir{0%,100%{transform:perspective(500px) rotateY(-16deg)}50%{transform:perspective(500px) rotateY(16deg)}}
+.i{--i:0}.m{--i:1}.d{--i:2}.c{--i:3}.d .num{animation:gir 5s ease-in-out infinite}@keyframes gir{0%,100%{transform:perspective(500px) rotateY(-16deg)}50%{transform:perspective(500px) rotateY(16deg)}}
 a svg{width:clamp(88px,15vmin,170px);flex:none;overflow:visible}
 a h2{font-size:clamp(25px,4.6vmin,46px);line-height:1.02;font-weight:900}
 a p{font-size:clamp(15px,2.1vmin,21px);line-height:1.3;margin-top:7px}
 a small{display:inline-block;margin-top:9px;font-size:clamp(13px,1.7vmin,17px);font-weight:800;padding:4px 12px;border-radius:99px;background:#0003}
-.l{background:linear-gradient(120deg,#B3202E,#5d1020);color:#F7EBD3}.l h2{font-family:Georgia,serif;color:#F0C978}
 .m{background:linear-gradient(120deg,#5a3a8e,#251b48);color:#F6E9CC}.m h2{font-family:Palatino,"Palatino Linotype",Georgia,serif;color:#FFB347}
 .d{background:#FFC93C;color:#17223B}.d small{background:#17223b22}
 .c{background:linear-gradient(120deg,#1f7265,#0B2C29);color:#FFF4DF}.c h2{font-family:"Bodoni 72",Didot,Georgia,serif;color:#F2C14E}
 .i{background:linear-gradient(120deg,#1493A6,#0A3C52);color:#FFF8E8}.i h2{font-family:"Avenir Next",Futura,sans-serif;color:#FFC93C;letter-spacing:-.03em}.i .cab{animation-duration:2.4s}.boia{transform-box:fill-box;transform-origin:50% 80%;animation:bo 3.8s ease-in-out infinite}@keyframes bo{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-4px)}}
 .num{flex:none;width:clamp(88px,15vmin,170px);aspect-ratio:1;border-radius:26%;background:#EC4550;color:#fff;display:grid;place-items:center;font:900 clamp(52px,9vmin,104px)/1 "Avenir Next",Futura,sans-serif;box-shadow:0 6px 0 #17223b;height:clamp(88px,15vmin,170px);letter-spacing:-.06em}
 .cab{transform-box:fill-box;transform-origin:50% 90%;animation:c 3s ease-in-out infinite}@keyframes c{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
-@media(orientation:landscape) and (min-width:900px){main{grid-template-columns:1fr 1fr;max-width:1180px}a{min-height:22vh}.i{grid-column:1/-1;justify-content:center}.i svg{width:clamp(150px,30vmin,300px)}}
+@media(orientation:landscape) and (min-width:900px){main{grid-template-columns:1fr 1fr;max-width:1180px}a{min-height:27vh}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-</style></head><body><header><h1>Noite de Jogos</h1><p class="sub">Um aparelho, a família inteira.</p></header>
+</style></head><body><header><h1>Jogos do <b>Mestre</b></h1><p class="sub">Um aparelho, a família inteira.</p></header>
 <main>
-<a class="i" href="/jogos/ilha/"><span id="i"></span><div><h2>Ilha do Perrengue</h2><p>Náufragos, pouca água e um bote por fazer. Votem em quem fica, ou salvem todo mundo.</p><small>Discórdia ou cooperativo, 2 a 10 pessoas</small></div></a>
-<a class="l" href="/jogos/amigo-ladrao/"><span id="a"></span><div><h2>Amigo Ladrão</h2><p>O amigo oculto em que todo mundo rouba o presente de todo mundo.</p><small>Precisa dos presentes</small></div></a>
+<a class="i" href="/jogos/ilha/"><span id="i"></span><div><h2>Ilha do Perrengue</h2><p>Náufragos, pouca água e um bote por fazer. Votem em quem fica, ou salvem todo mundo.</p><small>Traição ou paz, 2 a 10 pessoas</small></div></a>
 <a class="m" href="/jogos/masmorra/"><span id="b"></span><div><h2>Masmorra da Ceia</h2><p>RPG em grupo com voto secreto. Salvem o peru, se a ganância deixar.</p><small>Cooperativo, 30 a 45 min</small></div></a>
 <a class="d" href="/jogos/dez/"><div class="num">10</div><div><h2>Quem é o Dez?</h2><p>Você tem uma nota secreta. Responda à altura, sem dizer o número.</p><small>Cooperativo, 20 a 30 min</small></div></a>
 <a class="c" href="/jogos/cara/"><span id="c"></span><div><h2>Cara de Pau</h2><p>Blefe de novela: diga que é quem quiser e leve a herança.</p><small>Cada um por si, 2 a 8 pessoas</small></div></a>
@@ -102,7 +100,7 @@ const A = (() => {
   return { chapeu, cena, dragao, I, d20, logo };
 })();
 
-document.getElementById('a').innerHTML=Bicho.svg(0,'smug');document.getElementById('b').innerHTML=A.logo;(()=>{/* Cara de Pau: os personagens da novela, as falas e o jeito de cada rival */
+document.getElementById('b').innerHTML=A.logo;(()=>{/* Cara de Pau: os personagens da novela, as falas e o jeito de cada rival */
 const PERS = [
   { n: 'Viúva', o: 'a', c: '#8A4FC2', faz: 'pega 3 moedas', barra: 'barra a Vaquinha', fala: ['Sou a Viúva. Cadê a minha pensão?', 'O falecido queria que eu tivesse três moedas.', 'De luto, mas com boleto. Sou a Viúva.'], nega: ['Vaquinha na casa da Viúva? Nem pensar.', 'Respeitem meu luto. Sem vaquinha!'] },
   { n: 'Vilã', o: 'a', c: '#D5294D', faz: 'paga 3 e derruba um disfarce de alguém', barra: '', fala: ['Sou a Vilã. Hoje alguém cai do salto.', 'Sorriam. A Vilã trouxe um dossiê.', 'Eu avisei que voltaria. Sou a Vilã.'], nega: [''] },
