@@ -1,72 +1,35 @@
-# Ooutro Pedro — Site (link da bio + mídia kit)
+# Ooutro Pedro: site (link da bio)
 
 ## O que é
+O repositório do Pedro: os projetos que ele fez e os conteúdos que ele grava, num lugar só. React + Vite. Desde 2026-12-27 não é mais mídia kit nem página de parceria.
 
-Página única do criador de conteúdo **Ooutro Pedro** (Pedro Hosken, o Mestre 🖖🏾), construída com React + Vite. É o link da bio do Instagram, então fala primeiro com quem segue (propósito e quadros) e depois com marcas (parcerias).
+## Visual e tom (escolha do Pedro em 2026-12-27)
+- Moderno e neutro. Sem foto dele e sem a pessoa como foco. A cor vem das imagens dos projetos e das capas.
+- Abertura: "Por aqui me chamam de Mestre 🖖🏾". Único emoji do site.
+- Texto curto e literal, sem frase de efeito. Claro ou escuro conforme o aparelho.
+- Reprovado: nome gigante com foto recortada, fundo creme e amarelo manteiga.
 
-## Propósito
-
-Entreter e agregar valor com o que eu vivo de verdade, da corrida à viagem, do look do dia ao livro que estou lendo.
-
-## Tom
-
-- Opinião leve, na primeira pessoa. Sem tom de coach.
-- 🖖🏾 é a assinatura e o único emoji do site.
-- Frases curtas, sem adjetivo vago.
-
-## Quadros
-
-| Pilar | Quadro |
-|---|---|
-| Estilo | Traje do Mestre |
-| Futebol | Pelada com o Mestre e Análise sem clubismo |
-| Cultura | Curadoria do Mestre (vários itens) e Review (um item) |
-| Reflexão | Indagações do Mestre |
-| Corrida | Corridinha com o Mestre |
-| Rotina | Vlog |
-| Stories | Diário de Bordo |
-
-## Seções do site
-
-| Seção | Descrição |
-|---|---|
-| Hero | Nome, propósito e dois caminhos: quadros (seguidor) e parceria (marca) |
-| Como nasce cada conteúdo | Vivência, Veredito e Conversa |
-| Os quadros do Mestre | Atalhos para cada quadro |
-| Portfólio | Um bloco por quadro, com duas capas reais do Instagram |
-| Diário de Bordo | Como funcionam os stories do fim do dia |
-| Para marcas | Posicionamento e formatos de parceria |
-| Vídeo de apresentação | Embed |
-| Números recentes | Instagram, últimos 30 dias |
-| Contato | Direct do Instagram, Instagram e TikTok |
-
-## Métricas de referência
-
-Instagram, 30 dias até 12/11/2026: 37.961 visualizações, 8.010 contas alcançadas (57,4% não seguidores), 1.036 interações (444 contas).
-
-Atualizar no array `METRICAS` em `src/App.jsx`. Se ficarem velhas, deixar o array vazio e a seção some.
+## Páginas
+| Endereço | O que é | Onde mexer |
+|---|---|---|
+| `/` | Projetos, Conteúdo e Contato | `src/App.jsx` |
+| `/oasis/` | Apresentação do The Oasis, "Em breve", sem link para o jogo | `public/oasis/index.html` |
+| `/agente/` | Ooutro Agente | gerada por `produto-ia/site/publicar.py`, não editar aqui |
+| `/jogos/` | Jogos do Mestre | gerada por `jogos-familia/montar.py publicar`, não editar aqui |
 
 ## Como editar
+- **Projeto novo:** uma entrada no array `PROJETOS` (imagem 4:3 em `public/projetos`).
+- **Post novo:** uma linha no array `CONTEUDO` (capa 3:4 em `public/capas`). Os filtros saem do `tema`.
+- **Abrir o The Oasis:** só com o OK do Pedro. Trocar "Em breve" no array e na página `/oasis/` e pôr o botão para o jogo.
+- **Imagem que aparece ao mandar o link:** `public/projetos/compartilhar.jpg` e `public/oasis/compartilhar.jpg` (1200x630).
 
-Tudo fica em `src/App.jsx`: contato (`EMAIL`, `INSTAGRAM`, `TIKTOK`), quadros e portfólio (`QUADROS`), Diário de Bordo (`DIARIO`), parcerias (`PARCERIA`) e métricas (`METRICAS`). As capas ficam em `public/capas`, na proporção 3:4.
-
-## Stack técnica
-
-- **Framework:** React 19
-- **Bundler:** Vite 8
-- **Estilo:** CSS puro (`App.css` / `index.css`)
-- **Deploy:** Build estático via `vite build` (saída em `/dist`)
+## Contador
+Web Analytics da Vercel, projeto `ooutro-pedro`. Visitas por página, e os cliques que saem do site aparecem como `/clique/conteudo`, `/clique/direct`, `/clique/instagram`, `/clique/tiktok` e `/clique/youtube`. `/jogos/` não tem contador.
 
 ## Comandos
-
 ```bash
-npm run dev      # servidor de desenvolvimento
-npm run build    # gera build de produção em /dist
-npm run preview  # pré-visualiza o build local
+npm run dev
+npm run build
+npm run preview
 ```
-
-## Contato oficial
-
-- [Instagram](https://www.instagram.com/ooutropedro_/)
-- [TikTok](https://www.tiktok.com/@ooutropedro)
-- E-mail: pendente (o domínio `ooutropedro.com` não está registrado, então `contato@ooutropedro.com` não recebe mensagens)
+`/agente/`, `/oasis/` e `/jogos/` só abrem direito no `preview`, depois do `build`. Push na `main` publica: só com o OK do Pedro.

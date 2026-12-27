@@ -1,779 +1,357 @@
-:root {
-  --bg: #f4f4f5;
-  --surface: #ffffff;
-  --line: #e4e4e7;
-  --ink: #18181b;
-  --muted: #71717a;
-  --accent: #27272a;
-  --accent-dark: #18181b;
-  --accent-soft: #f1f1f2;
-  /* degraus de cinza dos formatos */
-  --gray-1: #f7f7f8;
-  --gray-1-line: #e6e6e9;
-  --gray-2: #f0f0f1;
-  --gray-2-line: #dededf;
-  --gray-3: #e9e9eb;
-  --gray-3-line: #d6d6d8;
-  --gray-4: #fafafa;
-  --gray-4-line: #ececec;
-}
-
 .page {
-  width: min(980px, 92vw);
+  width: min(1240px, 100% - 64px);
   margin: 0 auto;
-  padding: 56px 0 72px;
+}
+
+section {
+  scroll-margin-top: 24px;
+}
+
+/* -------------------------------- TOPO ------------------------------- */
+.topo {
   display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-/* ------------------------------- HERO -------------------------------- */
-.hero {
-  background: var(--surface);
-  color: var(--ink);
-  padding: 48px;
-  border-radius: 24px;
-  border: 1px solid var(--line);
-  box-shadow: 0 12px 40px rgba(24, 24, 27, 0.1);
-  display: grid;
-  grid-template-columns: 1fr 0.9fr;
-  gap: 32px;
-  align-items: center;
-}
-
-.hero-content {
-  text-align: left;
-}
-
-.hero-content .accent {
-  color: var(--accent-dark);
-}
-
-.hero-profile {
-  justify-self: end;
-}
-
-.hero-profile img {
-  width: min(360px, 100%);
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 78% center; /* foca na parte direita, onde o Pedro esta */
-  border-radius: 18px;
-  box-shadow: 0 14px 36px rgba(24, 24, 27, 0.22);
-}
-
-.tag {
-  display: inline-block;
-  font-size: 0.76rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent-dark);
-  font-weight: 700;
-}
-
-.purpose {
-  font-size: 1.22rem;
-  font-weight: 700;
-  line-height: 1.4;
-  max-width: 34ch;
-  margin-bottom: 10px;
-}
-
-.description {
-  color: var(--muted);
-  max-width: 58ch;
-  font-size: 1.06rem;
-}
-
-/* ------------------------------ BOTOES ------------------------------- */
-.actions {
-  margin-top: 26px;
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.button {
-  text-decoration: none;
-  font-weight: 700;
-  padding: 13px 22px;
-  border-radius: 12px;
-  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
-}
-
-.button:hover {
-  transform: translateY(-2px);
-}
-
-.button.primary {
-  background: var(--accent);
-  color: #fff;
-  box-shadow: 0 8px 22px rgba(24, 24, 27, 0.34);
-}
-
-.button.primary:hover {
-  background: var(--accent-dark);
-}
-
-.button.ghost {
-  background: transparent;
-  color: var(--ink);
-  border: 1.5px solid var(--line);
-}
-
-.button.ghost:hover {
-  border-color: var(--accent);
-}
-
-.button.outline {
-  background: transparent;
-  color: #f4f4f5;
-  border: 1.5px solid rgba(255, 255, 255, 0.28);
-}
-
-.button.outline:hover {
-  border-color: #fff;
-}
-
-.button.big {
-  font-size: 1.08rem;
-  padding: 16px 30px;
-}
-
-/* ------------------------------- CARDS ------------------------------- */
-.card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 30px 32px;
-  text-align: left;
-  box-shadow: 0 8px 28px rgba(24, 24, 27, 0.07);
-}
-
-.section-intro {
-  color: var(--muted);
-  margin-bottom: 20px;
-  max-width: 64ch;
-}
-
-.pilar {
-  font-size: 0.74rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-weight: 700;
-  color: var(--muted);
-  margin-bottom: 6px;
-}
-
-/* ------------------------- COMO NASCE (PASSOS) ----------------------- */
-.steps,
-.diario-steps,
-.brand-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 14px;
-}
-
-.steps {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.step,
-.brand-item {
-  background: var(--gray-1);
-  border: 1px solid var(--gray-1-line);
-  border-radius: 16px;
-  padding: 18px 20px;
-}
-
-.step strong,
-.brand-item strong,
-.diario-step strong {
-  display: block;
-  font-size: 1.02rem;
-  margin-bottom: 4px;
-}
-
-.step p,
-.brand-item p {
-  color: var(--muted);
-  font-size: 0.94rem;
-}
-
-.step-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: #fff;
-  font-size: 0.82rem;
-  font-weight: 700;
-  margin-bottom: 12px;
-}
-
-.brand-list {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.card .actions {
-  margin-top: 22px;
-}
-
-/* ----------------------------- FORMATOS ------------------------------ */
-.format-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.format-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 18px;
-  border-radius: 999px;
-  background: var(--bg);
-  color: var(--ink);
-  text-decoration: none;
-  font-weight: 700;
-  border: 1px solid var(--line);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
-}
-
-.format-chip:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(24, 24, 27, 0.12);
-}
-
-.format-chip:nth-child(1) {
-  background: var(--gray-1);
-  border-color: var(--gray-1-line);
-}
-.format-chip:nth-child(2) {
-  background: var(--gray-2);
-  border-color: var(--gray-2-line);
-}
-.format-chip:nth-child(3) {
-  background: var(--gray-3);
-  border-color: var(--gray-3-line);
-}
-.format-chip:nth-child(4) {
-  background: var(--gray-4);
-  border-color: var(--gray-4-line);
-}
-.format-chip:nth-child(5) {
-  background: var(--gray-1);
-  border-color: var(--gray-1-line);
-}
-.format-chip:nth-child(6) {
-  background: var(--gray-2);
-  border-color: var(--gray-2-line);
-}
-
-.format-chip.is-dark {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
-
-/* ----------------------------- PORTFOLIO ----------------------------- */
-.portfolio {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.portfolio-block {
-  display: flex;
-  flex-direction: column;
-  scroll-margin-top: 16px;
-}
-
-.portfolio-head {
-  flex: 1;
-}
-
-.content-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.content-card {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  text-decoration: none;
-  color: var(--ink);
-  border-radius: 16px;
-  transition: transform 0.18s ease;
-}
-
-.content-card:hover {
-  transform: translateY(-3px);
-}
-
-.content-card:hover .thumb-play {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
-}
-
-.thumb {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  border-radius: 14px;
-  overflow: hidden;
-  background: linear-gradient(150deg, var(--gray-2) 0%, var(--gray-3) 100%);
-  border: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.thumb-play {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) scale(0.85);
-  width: 52px;
-  height: 52px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: var(--accent);
-  color: #fff;
-  font-size: 1.05rem;
-  opacity: 0;
-  transition: opacity 0.18s ease, transform 0.18s ease;
-}
-
-.content-title {
-  font-weight: 600;
-  font-size: 0.92rem;
-  line-height: 1.35;
-  color: var(--ink);
-}
-
-/* -------------------------- DIARIO DE BORDO -------------------------- */
-.diario {
-  background: linear-gradient(140deg, #1f1f23 0%, #18181b 100%);
-  color: #f4f4f5;
-  border-radius: 24px;
-  border: 1px solid #2a2a2e;
-  padding: 44px 48px;
-  text-align: left;
-  scroll-margin-top: 16px;
-}
-
-.diario .tag {
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
-}
-
-.diario h2 {
-  font-size: clamp(1.6rem, 3.4vw, 2.2rem);
-  margin: 14px 0 10px;
-}
-
-.diario-lead {
-  color: #c9c9ce;
-  max-width: 60ch;
-  font-size: 1.04rem;
-}
-
-.diario-steps {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 28px 0;
-}
-
-.diario-step {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
-  padding: 18px;
-}
-
-.diario-step .step-num {
-  background: #f4f4f5;
-  color: #18181b;
-}
-
-.diario-step p {
-  color: #b8b8bd;
-  font-size: 0.92rem;
-}
-
-.diario-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  align-items: center;
+  padding: 24px 0;
 }
 
-.diario-foot p {
-  color: #c9c9ce;
-  max-width: 44ch;
+.marca {
+  font-weight: 600;
 }
 
-.diario .button.primary {
-  background: #f4f4f5;
-  color: #18181b;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+.topo nav {
+  display: flex;
+  gap: 24px;
+  color: var(--apoio);
 }
 
-.diario .button.primary:hover {
-  background: #fff;
+.topo nav a {
+  padding: 6px 0;
+  transition: color 0.15s;
 }
 
-/* --------------------------- VIDEO / METRICAS ------------------------ */
-.video-wrapper {
+.topo nav a:hover {
+  color: var(--tinta);
+}
+
+.frase {
+  padding: 96px 0 88px;
+  font-size: clamp(2.3rem, 5.6vw, 4.6rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+/* ------------------------------- SECOES ------------------------------ */
+.cabeca {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.cabeca p {
+  color: var(--apoio);
+}
+
+/* ------------------------------ PROJETOS ----------------------------- */
+.projetos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.quadro {
   position: relative;
-  width: 100%;
-  padding-top: 56.25%;
+  display: block;
+  aspect-ratio: 4 / 3;
   border-radius: 16px;
   overflow: hidden;
-  border: 1px solid var(--line);
-  box-shadow: 0 8px 24px rgba(24, 24, 27, 0.1);
 }
 
-.video-wrapper iframe {
+.quadro > img {
   position: absolute;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+a.projeto:hover .quadro > .cena {
+  transform: scale(1.03);
+}
+
+.quadro.agente {
+  background: #cfe0fb;
+}
+
+.quadro.agente > img {
+  height: 84%;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  bottom: -10px;
+}
+
+.quadro.oasis > .cena,
+.quadro.jogos > .cena {
   inset: 0;
   width: 100%;
   height: 100%;
-  border: 0;
+  object-fit: cover;
+  object-position: 84% 100%;
 }
 
-.metrics {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+.quadro.oasis > .logo {
+  width: 38%;
+  top: 7%;
+  left: 6%;
 }
 
-.metrics-head {
-  margin-bottom: 18px;
-}
-
-.metrics-head p {
-  font-weight: 600;
-  color: var(--accent-dark);
-}
-
-.metric-card {
-  background: var(--bg);
-  color: var(--ink);
-  border-radius: 16px;
-  padding: 20px;
-  border: 1px solid var(--line);
-}
-
-.metric-card:nth-child(1) {
-  background: var(--gray-1);
-  border-color: var(--gray-1-line);
-}
-.metric-card:nth-child(2) {
-  background: var(--gray-2);
-  border-color: var(--gray-2-line);
-}
-.metric-card:nth-child(3) {
-  background: var(--gray-3);
-  border-color: var(--gray-3-line);
-}
-
-.metric-label {
-  font-size: 0.76rem;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  color: var(--muted);
-}
-
-.metric-value {
-  display: block;
-  font-size: 1.5rem;
-  margin: 8px 0 4px;
-  color: var(--ink);
-  font-weight: 800;
-}
-
-.metric-note {
-  color: var(--muted);
-  font-size: 0.86rem;
-}
-
-/* ----------------------------- CTA FINAL ----------------------------- */
-.cta-final {
-  background: linear-gradient(140deg, #1f1f23 0%, #18181b 100%);
-  color: #f4f4f5;
-  border-radius: 24px;
-  padding: 56px 48px;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-  border: 1px solid #2a2a2e;
-}
-
-.cta-final .tag {
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
-}
-
-.cta-final .button.primary {
-  background: #f4f4f5;
-  color: #18181b;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
-}
-
-.cta-final .button.primary:hover {
-  background: #fff;
-}
-
-.cta-content {
-  position: relative;
+.projeto {
   display: flex;
   flex-direction: column;
+}
+
+.ficha {
+  flex: 1;
+  grid-template-rows: auto 1fr auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 20px;
+  padding-top: 16px;
+}
+
+.ficha h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.ficha p {
+  grid-column: 1 / -1;
+  max-width: 50ch;
+  color: var(--apoio);
+}
+
+.situacao {
+  color: var(--apoio);
+}
+
+.abrir {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 10px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  background: var(--tinta);
+  color: var(--fundo);
+  font-weight: 500;
+}
+
+/* ------------------------------ CONTEUDO ----------------------------- */
+.conteudo {
+  padding-top: 112px;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.filtros button {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--leve);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.filtros button:hover {
+  background: var(--linha);
+}
+
+.filtros button[aria-pressed='true'] {
+  background: var(--tinta);
+  color: var(--fundo);
+}
+
+.acervo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 64px;
+  align-items: start;
+}
+
+.lista {
+  border-top: 1px solid var(--linha);
+}
+
+.lista a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 210px 20px;
+  gap: 16px;
   align-items: center;
-  gap: 14px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--linha);
+  transition: opacity 0.15s;
 }
 
-.cta-final h2 {
-  font-size: clamp(1.7rem, 3.6vw, 2.4rem);
-  margin: 4px 0;
+.lista:hover a:not(:hover) {
+  opacity: 0.45;
 }
 
-.cta-text {
-  color: #b8b8bd;
-  max-width: 52ch;
+.lista strong {
+  font-weight: 500;
 }
 
-.cta-buttons {
+.lista span,
+.lista svg {
+  color: var(--apoio);
+}
+
+.lista img {
+  display: none;
+}
+
+.espia {
+  position: sticky;
+  top: 24px;
+  aspect-ratio: 3 / 4;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--leve);
+}
+
+.espia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ------------------------------ CONTATO ------------------------------ */
+.contato {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 20px 40px;
+  margin-top: 112px;
+  padding: 32px 0 56px;
+  border-top: 1px solid var(--linha);
+}
+
+.contato p {
+  color: var(--apoio);
+}
+
+.contato ul {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin: 8px 0 4px;
+  gap: 4px 24px;
 }
 
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 20px;
-  margin-top: 8px;
+.contato li a {
+  display: block;
+  padding: 6px 0;
+  font-weight: 500;
 }
 
-.links a {
-  color: #f4f4f5;
-  text-decoration: none;
-  font-weight: 700;
-  opacity: 0.82;
-  transition: opacity 0.18s ease;
-}
-
-.links a:hover {
-  opacity: 1;
-}
-
-.footer {
-  text-align: center;
-  color: var(--muted);
-  font-size: 0.86rem;
-  padding-top: 6px;
-}
-
-#sobre,
-#quadros,
-#parcerias,
-#contato {
-  scroll-margin-top: 16px;
+.contato li a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 /* ----------------------------- RESPONSIVO ---------------------------- */
-
-/* Tablets e telas medias: hero empilha e fica centralizado */
-@media (max-width: 900px) {
-  .page {
-    width: min(980px, 92vw);
-    padding: 40px 0 48px;
+@media (max-width: 960px) {
+  .projetos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 40px;
   }
 
-  .hero {
+  .acervo {
     grid-template-columns: 1fr;
-    gap: 26px;
-    padding: 36px 32px;
-    text-align: center;
   }
 
-  .hero-content {
-    text-align: center;
+  .espia {
+    display: none;
   }
 
-  .hero-profile {
-    justify-self: center;
-    order: -1; /* foto aparece acima do texto no empilhamento */
+  .lista a {
+    grid-template-columns: 48px minmax(0, 1fr) 20px;
+    gap: 0 16px;
+    padding: 12px 0;
   }
 
-  .hero-profile img {
-    width: min(300px, 66vw);
+  .lista img {
+    display: block;
+    grid-row: 1 / 3;
+    width: 48px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: var(--leve);
   }
 
-  .purpose,
-  .description {
-    margin-left: auto;
-    margin-right: auto;
+  .lista strong {
+    align-self: end;
+    line-height: 1.3;
   }
 
-  .hero .actions {
-    justify-content: center;
+  .lista span {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    font-size: 0.92rem;
   }
 
-  .diario {
-    padding: 36px 32px;
-  }
-
-  .diario-steps {
-    grid-template-columns: 1fr 1fr;
+  .lista svg {
+    grid-column: 3;
+    grid-row: 1 / 3;
   }
 }
 
-/* Celulares */
-@media (max-width: 640px) {
+@media (max-width: 680px) {
   .page {
-    width: min(980px, 90vw);
-    padding: 28px 0 36px;
-    gap: 14px;
+    width: calc(100% - 40px);
   }
 
-  .hero {
-    padding: 28px 22px;
-    border-radius: 20px;
+  .topo {
+    padding: 16px 0;
   }
 
-  .hero-profile img {
-    width: min(280px, 76vw);
+  .topo nav {
+    gap: 16px;
+    font-size: 0.95rem;
   }
 
-  .description {
-    font-size: 1rem;
+  .frase {
+    padding: 56px 0;
   }
 
-  .cta-final {
-    padding: 40px 24px;
-    border-radius: 20px;
-  }
-
-  .card {
-    padding: 22px 20px;
-    border-radius: 16px;
-  }
-
-  .actions {
-    flex-direction: column;
-    align-items: stretch;
-    margin-top: 22px;
-  }
-
-  .actions .button {
-    text-align: center;
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  .format-chips {
-    gap: 10px;
-  }
-
-  .format-chip {
-    flex: 1 1 calc(50% - 10px); /* dois por linha, ocupando a largura */
-    justify-content: center;
-  }
-
-  .portfolio,
-  .steps,
-  .brand-list,
-  .metrics {
+  .projetos {
     grid-template-columns: 1fr;
+    gap: 40px;
   }
 
-  .content-grid {
-    gap: 12px;
+  .cabeca {
+    display: block;
   }
 
-  .purpose {
-    font-size: 1.1rem;
+  .conteudo {
+    padding-top: 80px;
   }
 
-  .diario {
-    padding: 30px 22px;
-    border-radius: 20px;
-  }
-
-  .diario-steps {
-    gap: 10px;
-    margin: 22px 0;
-  }
-
-  .diario-step {
-    padding: 14px;
-  }
-
-  .diario-foot .button,
-  .cta-buttons .button {
-    width: 100%;
-    box-sizing: border-box;
-    text-align: center;
-  }
-
-  .cta-buttons {
-    width: 100%;
-  }
-
-  .links {
-    gap: 14px 20px;
-  }
-}
-
-/* Celulares pequenos */
-@media (max-width: 380px) {
-  .page {
-    width: 92vw;
-  }
-
-  h1 {
-    font-size: 1.65rem;
-  }
-
-  .hero,
-  .cta-final,
-  .diario {
-    padding: 24px 18px;
-  }
-
-  .diario-steps {
-    grid-template-columns: 1fr;
-  }
-
-  .card {
-    padding: 18px 16px;
-  }
-
-  .button {
-    padding: 12px 18px;
+  .contato {
+    margin-top: 80px;
   }
 }
