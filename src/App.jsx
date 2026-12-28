@@ -6,8 +6,8 @@ import './App.css'
   - Links: constantes logo abaixo.
   - Conteudo: array CONTEUDO, uma linha por post. `tema` alimenta os filtros
     sozinho. `capa` fica em /public/capas, proporcao 3:4.
-  - Projetos: array PROJETOS. The Oasis abre a pagina /oasis, que nao leva ao
-    jogo ate o Pedro liberar.
+  - Projetos: array PROJETOS. The Oasis abre a pagina /oasis, que tem o
+    botao para o jogo (aberto ao publico em 2026-12-28).
   - Contador: Web Analytics da Vercel. `conta` registra um clique que sai do
     site como visita a /clique/<nome>.
   - Unico emoji do site: o da frase de abertura.
@@ -31,11 +31,11 @@ const PROJETOS = [
   {
     id: 'oasis',
     nome: 'The Oasis',
-    situacao: 'Em breve',
+    situacao: 'Grátis, em teste',
     texto: 'Um jogo de cartas. De dia você monta a fileira, à noite ela luta sozinha contra a de outra pessoa.',
     imagem: '/projetos/oasis-cena.webp',
     logo: '/projetos/oasis-logo.svg',
-    acao: 'Conhecer',
+    acao: 'Abrir',
     link: '/oasis/',
   },
   {
