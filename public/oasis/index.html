@@ -94,6 +94,7 @@ footer{margin-top:72px}
 </div>
 <script>
 document.querySelectorAll('.jogar').forEach(function(a){a.addEventListener('click',function(){va('pageview',{path:'/clique/jogar-oasis'})})})
+document.querySelector('footer a').addEventListener('click',function(){va('pageview',{path:'/clique/oasis-direct'})})
 fetch('https://the-oasis-jogo.fly.dev/',{mode:'no-cors'}).catch(function(){})
 </script>
 </body>

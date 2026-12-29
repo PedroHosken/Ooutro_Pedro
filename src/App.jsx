@@ -11,8 +11,8 @@ import './App.css'
     sozinho. `capa` fica em /public/capas, proporcao 3:4.
   - Projetos: array PROJETOS. The Oasis abre a pagina /oasis, que tem o
     botao para o jogo (aberto ao publico em 2026-12-28).
-  - Contador: Web Analytics da Vercel. `conta` registra um clique que sai do
-    site como visita a /clique/<nome>.
+  - Contador: Web Analytics da Vercel. `conta` registra um clique como visita
+    a /clique/<nome>. A lista dos nomes esta no PROJETO.md.
   - Unico emoji do site: o da frase de abertura.
 */
 
@@ -60,10 +60,15 @@ const PROJETOS = [
 
 const conta = (nome) => () => window.va?.('pageview', { path: `/clique/${nome}` })
 
+// 'Indagações do Mestre' vira 'indagacoes-do-mestre'
+const apelido = (texto) =>
+  texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
 const post = (tema, quadro, titulo, capa, id) => ({
   tema,
   quadro,
   titulo,
+  apelido: capa,
   capa: `/capas/${capa}.jpg`,
   link: `https://www.instagram.com/${id}/`,
 })
@@ -150,7 +155,7 @@ function Canal() {
     <div aria-busy={!videos}>
       <div className="ultimo">
         {ultimo ? (
-          <a className="tela" href={assiste(ultimo)} {...fora} onClick={conta('youtube-ultimo')} tabIndex={-1} aria-hidden="true">
+          <a className="tela" href={assiste(ultimo)} {...fora} onClick={conta(`youtube-ultimo/${apelido(ultimo.titulo)}`)} tabIndex={-1} aria-hidden="true">
             <Capa video={ultimo} />
           </a>
         ) : (
@@ -160,7 +165,7 @@ function Canal() {
           <p className="detalhe">{ultimo ? `Último vídeo · ${detalhe(ultimo)}` : 'Último vídeo'}</p>
           <h3>{ultimo?.titulo}</h3>
           <div className="acoes">
-            <a className="assistir" href={ultimo ? assiste(ultimo) : YOUTUBE} {...fora} onClick={conta('youtube-ultimo')}>
+            <a className="assistir" href={ultimo ? assiste(ultimo) : YOUTUBE} {...fora} onClick={conta(ultimo ? `youtube-ultimo/${apelido(ultimo.titulo)}` : 'youtube-canal')}>
               <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true">
                 <path d="M0 1.2v11.6a1 1 0 0 0 1.5.87l10-5.8a1 1 0 0 0 0-1.74l-10-5.8A1 1 0 0 0 0 1.2z" />
               </svg>
@@ -176,7 +181,7 @@ function Canal() {
         {outros.map((v, i) => (
           <li key={v?.id ?? i}>
             {v ? (
-              <a href={assiste(v)} {...fora} onClick={conta('youtube-video')}>
+              <a href={assiste(v)} {...fora} onClick={conta(`youtube-video/${apelido(v.titulo)}`)}>
                 <Capa video={v} />
                 <strong>{v.titulo}</strong>
                 <span className="detalhe">{detalhe(v)}</span>
@@ -190,7 +195,7 @@ function Canal() {
       <ul className="playlists" aria-label="Playlists">
         {PLAYLISTS.map((p) => (
           <li key={p.id}>
-            <a href={`https://www.youtube.com/playlist?list=${p.id}`} {...fora} onClick={conta('youtube-playlist')}>
+            <a href={`https://www.youtube.com/playlist?list=${p.id}`} {...fora} onClick={conta(`youtube-playlist/${apelido(p.nome)}`)}>
               {p.nome}
               <Seta />
             </a>
@@ -207,6 +212,7 @@ function Acervo() {
   const itens = CONTEUDO.filter((c) => tema === 'Tudo' || c.tema === tema)
 
   const filtra = (novo) => {
+    conta(`filtro/${apelido(novo)}`)()
     setTema(novo)
     setAtivo(CONTEUDO.find((c) => novo === 'Tudo' || c.tema === novo))
   }
@@ -224,7 +230,7 @@ function Acervo() {
         <ul className="lista">
           {itens.map((c) => (
             <li key={c.link}>
-              <a href={c.link} {...fora} onClick={conta('conteudo')} onMouseEnter={() => setAtivo(c)} onFocus={() => setAtivo(c)}>
+              <a href={c.link} {...fora} onClick={conta(`curto/${c.apelido}`)} onMouseEnter={() => setAtivo(c)} onFocus={() => setAtivo(c)}>
                 <img src={c.capa} alt="" loading="lazy" />
                 <strong>{c.titulo}</strong>
                 <span>{c.quadro}</span>
@@ -247,10 +253,10 @@ function App() {
       <header className="topo">
         <a className="marca" href="/">Ooutro Pedro</a>
         <nav aria-label="Seções">
-          <a href="#youtube">YouTube</a>
-          <a href="#projetos">Projetos</a>
-          <a href="#curtos">Curtos</a>
-          <a className="so-largo" href="#contato">Contato</a>
+          <a href="#youtube" onClick={conta('menu/youtube')}>YouTube</a>
+          <a href="#projetos" onClick={conta('menu/projetos')}>Projetos</a>
+          <a href="#curtos" onClick={conta('menu/curtos')}>Curtos</a>
+          <a className="so-largo" href="#contato" onClick={conta('menu/contato')}>Contato</a>
         </nav>
       </header>
 

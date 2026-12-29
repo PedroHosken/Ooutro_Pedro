@@ -1150,6 +1150,11 @@ va("beforeSend", (e) => ({ ...e, url: e.url.replace(/\/agente\/(?=$|[?#])/, "/ag
 const contar = (seletor, path) => document.querySelectorAll(seletor).forEach((el) => el.addEventListener("click", () => va("pageview", { path })));
 contar("a[download]", "/agente/baixou");
 contar(".mandar", "/agente/mandar-para-o-computador");
+contar("button.frase", "/agente/copiou-a-frase");
+contar('a[href*="ig.me"]', "/agente/direct");
+contar('a[href*="claude.com/download"]', "/agente/baixar-claude");
+contar('a[href*="chatgpt.com/download"]', "/agente/baixar-chatgpt");
+contar('a[href*="antigravity.google"]', "/agente/baixar-antigravity");
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>

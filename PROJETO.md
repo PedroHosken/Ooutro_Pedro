@@ -25,7 +25,20 @@ O repositório do Pedro: os projetos que ele fez e os conteúdos que ele grava, 
 - **Imagem que aparece ao mandar o link:** `public/projetos/compartilhar.jpg` e `public/oasis/compartilhar.jpg` (1200x630).
 
 ## Contador
-Web Analytics da Vercel, projeto `ooutro-pedro`. Visitas por página, e os cliques que saem do site aparecem como `/clique/conteudo`, `/clique/direct`, `/clique/instagram`, `/clique/tiktok`, `/clique/youtube` (rodapé), `/clique/youtube-ultimo`, `/clique/youtube-video`, `/clique/youtube-inscrever`, `/clique/youtube-playlist`, `/clique/youtube-canal` e `/clique/jogar-oasis`. `/jogos/` não tem contador.
+Web Analytics da Vercel, projeto `ooutro-pedro`: https://vercel.com/pedro-hoskens-projects/ooutro-pedro/analytics. Sem cookie. O plano grátis não conta clique em botão, então cada clique entra como uma "página" visitada. Por isso, para saber quanta gente entrou, olhar **Visitors** e a linha `/`, não o total de Page Views.
+
+| Página na lista | O que é |
+|---|---|
+| `/`, `/oasis`, `/agente`, `/jogos`, `/jogos/<jogo>` | visita à página |
+| `/clique/curto/<capa>` | qual post dos Curtos |
+| `/clique/youtube-ultimo/<título>`, `/clique/youtube-video/<título>` | qual vídeo |
+| `/clique/youtube-playlist/<nome>`, `/clique/youtube-inscrever`, `/clique/youtube-canal` | resto do bloco do YouTube |
+| `/clique/menu/<seção>`, `/clique/filtro/<tema>` | menu do topo e filtros dos Curtos |
+| `/clique/direct`, `/clique/instagram`, `/clique/tiktok`, `/clique/youtube` | rodapé |
+| `/clique/jogar-oasis`, `/clique/oasis-direct` | página do The Oasis |
+| `/agente/baixou`, `/agente/mandar-para-o-computador`, `/agente/copiou-a-frase`, `/agente/direct`, `/agente/baixar-<ferramenta>` | página do Ooutro Agente |
+
+Até 2026-12-29 os cliques eram `/clique/conteudo`, `/clique/youtube-ultimo`, `/clique/youtube-video` e `/clique/youtube-playlist`, sem dizer qual.
 
 ## Comandos
 ```bash
