@@ -1,10 +1,13 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import SALVOS from './videos.json'
 import './App.css'
 
 /*
   COMO EDITAR
   - Links: constantes logo abaixo.
-  - Conteudo: array CONTEUDO, uma linha por post. `tema` alimenta os filtros
+  - YouTube: o site le o canal sozinho (api/videos.js). `src/videos.json` e a
+    lista de reserva, usada se a leitura falhar.
+  - Curtos: array CONTEUDO, uma linha por post. `tema` alimenta os filtros
     sozinho. `capa` fica em /public/capas, proporcao 3:4.
   - Projetos: array PROJETOS. The Oasis abre a pagina /oasis, que tem o
     botao para o jogo (aberto ao publico em 2026-12-28).
@@ -17,6 +20,12 @@ const INSTAGRAM = 'https://www.instagram.com/ooutropedro_/'
 const INSTAGRAM_DM = 'https://ig.me/m/ooutropedro_'
 const TIKTOK = 'https://www.tiktok.com/@ooutropedro'
 const YOUTUBE = 'https://www.youtube.com/@ooutropedro'
+
+const PLAYLISTS = [
+  { nome: 'Vlog', id: 'PLZVSi7S8dgcc' },
+  { nome: 'Indagações do Mestre', id: 'PLX10hjojr8ac' },
+  { nome: 'Curadoria do Mestre', id: 'PLifk6ODQW1xIbuOM28fLEf9BOGrPjS93D' },
+]
 
 const PROJETOS = [
   {
@@ -86,6 +95,112 @@ function Seta() {
   )
 }
 
+// Junta o que veio do canal com a lista de reserva, sem repetir, e fica com os 4 mais novos.
+function junta(novos) {
+  const porId = new Map(SALVOS.map((v) => [v.id, v]))
+  for (const v of novos) porId.set(v.id, { ...v, minutos: v.minutos ?? porId.get(v.id)?.minutos })
+  return [...porId.values()].sort((a, b) => new Date(b.data) - new Date(a.data)).slice(0, 4)
+}
+
+function useVideos() {
+  const [videos, setVideos] = useState(null)
+  useEffect(() => {
+    const controle = new AbortController()
+    // sem resposta em 2,5 s, mostra a reserva
+    const prazo = setTimeout(() => setVideos((v) => v ?? SALVOS), 2500)
+    fetch('/api/videos', { signal: controle.signal })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
+      .then((lista) => setVideos(junta(lista)))
+      .catch(() => !controle.signal.aborted && setVideos((v) => v ?? SALVOS))
+    return () => {
+      clearTimeout(prazo)
+      controle.abort()
+    }
+  }, [])
+  return videos
+}
+
+const dia = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', timeZone: 'America/Sao_Paulo' })
+
+const detalhe = (v) => [dia.format(new Date(v.data)), v.minutos && `${v.minutos} min`].filter(Boolean).join(' · ')
+
+function Capa({ video }) {
+  return (
+    <span className="capa">
+      {video && (
+        <img
+          src={`https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`}
+          alt=""
+          onError={(e) => {
+            const reserva = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`
+            if (e.currentTarget.src !== reserva) e.currentTarget.src = reserva
+          }}
+        />
+      )}
+    </span>
+  )
+}
+
+function Canal() {
+  const videos = useVideos()
+  const [ultimo, ...outros] = videos ?? [null, null, null, null]
+  const assiste = (v) => `https://www.youtube.com/watch?v=${v.id}`
+
+  return (
+    <div aria-busy={!videos}>
+      <div className="ultimo">
+        {ultimo ? (
+          <a className="tela" href={assiste(ultimo)} {...fora} onClick={conta('youtube-ultimo')} tabIndex={-1} aria-hidden="true">
+            <Capa video={ultimo} />
+          </a>
+        ) : (
+          <Capa />
+        )}
+        <div className="sobre">
+          <p className="detalhe">{ultimo ? `Último vídeo · ${detalhe(ultimo)}` : 'Último vídeo'}</p>
+          <h3>{ultimo?.titulo}</h3>
+          <div className="acoes">
+            <a className="assistir" href={ultimo ? assiste(ultimo) : YOUTUBE} {...fora} onClick={conta('youtube-ultimo')}>
+              <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true">
+                <path d="M0 1.2v11.6a1 1 0 0 0 1.5.87l10-5.8a1 1 0 0 0 0-1.74l-10-5.8A1 1 0 0 0 0 1.2z" />
+              </svg>
+              Assistir
+            </a>
+            <a className="inscrever" href={`${YOUTUBE}?sub_confirmation=1`} {...fora} onClick={conta('youtube-inscrever')}>
+              Inscrever-se
+            </a>
+          </div>
+        </div>
+      </div>
+      <ul className="anteriores">
+        {outros.map((v, i) => (
+          <li key={v?.id ?? i}>
+            {v ? (
+              <a href={assiste(v)} {...fora} onClick={conta('youtube-video')}>
+                <Capa video={v} />
+                <strong>{v.titulo}</strong>
+                <span className="detalhe">{detalhe(v)}</span>
+              </a>
+            ) : (
+              <Capa />
+            )}
+          </li>
+        ))}
+      </ul>
+      <ul className="playlists" aria-label="Playlists">
+        {PLAYLISTS.map((p) => (
+          <li key={p.id}>
+            <a href={`https://www.youtube.com/playlist?list=${p.id}`} {...fora} onClick={conta('youtube-playlist')}>
+              {p.nome}
+              <Seta />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 function Acervo() {
   const [tema, setTema] = useState('Tudo')
   const [ativo, setAtivo] = useState(CONTEUDO[0])
@@ -132,16 +247,25 @@ function App() {
       <header className="topo">
         <a className="marca" href="/">Ooutro Pedro</a>
         <nav aria-label="Seções">
+          <a href="#youtube">YouTube</a>
           <a href="#projetos">Projetos</a>
-          <a href="#conteudo">Conteúdo</a>
-          <a href="#contato">Contato</a>
+          <a href="#curtos">Curtos</a>
+          <a className="so-largo" href="#contato">Contato</a>
         </nav>
       </header>
 
       <main>
         <h1 className="frase">Por aqui me chamam de Mestre 🖖🏾</h1>
 
-        <section id="projetos">
+        <section id="youtube">
+          <div className="cabeca">
+            <h2>YouTube</h2>
+            <a className="canal" href={YOUTUBE} {...fora} onClick={conta('youtube-canal')}>Ver o canal</a>
+          </div>
+          <Canal />
+        </section>
+
+        <section id="projetos" className="seguinte">
           <div className="cabeca">
             <h2>Projetos</h2>
             <p>Fiz porque achei legal e queria fazer.</p>
@@ -164,9 +288,9 @@ function App() {
           </div>
         </section>
 
-        <section id="conteudo" className="conteudo">
+        <section id="curtos" className="seguinte">
           <div className="cabeca">
-            <h2>Conteúdo</h2>
+            <h2>Curtos</h2>
           </div>
           <Acervo />
         </section>
